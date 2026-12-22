@@ -6,7 +6,7 @@
    - Firebase code (versioned, never changes) and Google Fonts: saved copy first.
    - Everything else, including Firebase sign-in and database traffic, is left alone. */
 
-const CACHE = 'home-shopping-v1';
+const CACHE = 'home-shopping-v2';
 const APP_PAGE = 'Home-Shopping-App.html';
 const SHELL = [APP_PAGE, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const NETWORK_TIMEOUT_MS = 4000;
