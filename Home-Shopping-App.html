@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Home Shopping App</title>
-  <meta name="theme-color" content="#22243a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f6f4f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#d93054" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Shopping" />
@@ -15,1225 +14,704 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Gabarito:wght@500..800&display=swap" rel="stylesheet" />
   <style>
+    /* ── PALETTE ──
+       Four colours run the whole app: coral, peach, plum and indigo.
+       Each tab takes one of them for its header; everything else stays neutral. */
     :root {
-      /* Warm navy base, sampled from the palette backdrop */
-      --bg: #22243a;
-      --surface: #2a2d47;
-      --surface2: #333654;
-      --surface3: #3e4166;
-      --border: rgba(255,255,255,0.08);
-      --border2: rgba(255,255,255,0.14);
-      --text: #f4f2f7;
-      --text2: #b0b0cb;
-      --text3: #a0a2c4;   /* 5.4:1 on cards — was #7a7ca0 (3.3:1) */
+      color-scheme: dark;
+      --coral: #d93054;
+      --peach: #fe9677;
+      --plum: #984063;
+      --indigo: #41436a;
+      --on-peach: #3a1626;
 
-      /* Primary action = coral */
-      --accent: #F64668;
-      --accent-dim: rgba(246,70,104,0.16);
-      --accent-glow: rgba(246,70,104,0.32);
+      --bg: #17182a;
+      --surface: #222439;
+      --surface2: #2d2f49;
+      --surface3: #3a3c5b;
+      --line: rgba(255,255,255,0.09);
+      --line2: rgba(255,255,255,0.2);
+      --text: #f7f3f8;
+      --text2: #c3c1d6;
+      --text3: #a3a2bf;
+      --coral-text: #ff8299;
+      --peach-text: #fe9677;
+      --plum-text: #e39ab7;
+      --indigo-text: #b0b2e3;
+      --ok: #6fd39b;
+      --scrim: rgba(10,10,20,0.66);
+      --tonight: #41436a;
 
-      /* "Complete / positive" = peach (replaces old green) */
-      --green: #FE9677;
-      --green-dim: rgba(254,150,119,0.16);
-
-      /* Section themes drawn from the four-colour palette */
-      --amber: #FE9677;   /* dinner → peach */
-      --amber-dim: rgba(254,150,119,0.16);
-      --red: #F64668;
-      --red-dim: rgba(246,70,104,0.16);
-      --orange: #FE9677;  /* breakfast → peach */
-      --orange-dim: rgba(254,150,119,0.16);
-      --purple: #984063;  /* plum → evening / lunch accents */
-      --purple-dim: rgba(152,64,99,0.22);
-      --teal: #984063;    /* lunch → plum */
-      --teal-dim: rgba(152,64,99,0.22);
-      --indigo: #6d70a8;  /* lightened 41436A for contrast on dark */
-      --indigo-dim: rgba(109,112,168,0.2);
-
-      /* Text-safe tints and other colours that change between dark and light */
-      --teal-text: #d98aa8;
-      --indigo-text: #a3a5d4;
-      --error-text: #ff8fa4;
-      --ok: var(--ok);
-      --green-hi: #ffa88c;   /* lighter end of the peach button gradient */
-      --on-green: #4a2418;   /* text sitting on peach */
-      --nav-bg: rgba(13,15,20,0.92);
-      --evening: #c9628a;
-
-      --radius: 16px;
-      --radius-sm: 10px;
-      --font: 'DM Sans', sans-serif;
-      --mono: 'DM Mono', monospace;
-      --nav-h: 64px;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
-      --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
-      --shadow-lg: 0 12px 40px rgba(0,0,0,0.45);
+      --r-lg: 22px;
+      --r: 14px;
+      --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --display: 'Gabarito', 'DM Sans', system-ui, sans-serif;
+      --nav-h: 66px;
+      --shadow: none;
+      --shadow-up: 0 -10px 40px rgba(0,0,0,0.4);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
     }
-
     /* Light mode follows the phone's setting */
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f6f4f8;
+        color-scheme: light;
+        --bg: #fcf3f0;
         --surface: #ffffff;
-        --surface2: #f3f0f6;
-        --surface3: #e6e1eb;
-        --border: rgba(30,20,60,0.10);
-        --border2: rgba(30,20,60,0.17);
-        --text: #1d1e33;
-        --text2: #3f4060;
-        --text3: #5f6180;
-        --accent: #d42e55;
-        --accent-dim: rgba(212,46,85,0.10);
-        --accent-glow: rgba(212,46,85,0.22);
-        --green: #c4553a;
-        --green-dim: rgba(196,85,58,0.12);
-        --amber: #c4553a;
-        --amber-dim: rgba(196,85,58,0.12);
-        --orange: #c4553a;
-        --orange-dim: rgba(196,85,58,0.12);
-        --red: #d42e55;
-        --red-dim: rgba(212,46,85,0.10);
-        --purple: #984063;
-        --purple-dim: rgba(152,64,99,0.12);
-        --teal: #984063;
-        --teal-dim: rgba(152,64,99,0.12);
-        --indigo: #4e5196;
-        --indigo-dim: rgba(78,81,150,0.12);
-        --teal-text: #8a3358;
-        --indigo-text: #4e5196;
-        --error-text: #c8203f;
+        --surface2: #f9ece7;
+        --surface3: #f0dcd5;
+        --line: rgba(58,22,38,0.11);
+        --line2: rgba(58,22,38,0.28);
+        --text: #26182a;
+        --text2: #54435a;
+        --text3: #736178;
+        --coral-text: #c4264b;
+        --peach-text: #a8401f;
+        --plum-text: #8a3358;
+        --indigo-text: #41436a;
         --ok: #1f8a52;
-        --green-hi: #d9694a;
-        --on-green: #ffffff;
-        --nav-bg: rgba(255,255,255,0.94);
-        --evening: #984063;
-        --shadow-sm: 0 1px 2px rgba(30,20,60,0.08);
-        --shadow-md: 0 4px 16px rgba(30,20,60,0.10);
-        --shadow-lg: 0 12px 40px rgba(30,20,60,0.18);
+        --scrim: rgba(38,24,42,0.5);
+        --shadow: 0 1px 2px rgba(58,22,38,0.05), 0 6px 20px rgba(58,22,38,0.05);
+        --shadow-up: 0 -10px 40px rgba(58,22,38,0.18);
       }
     }
 
+    /* The colour of the tab you're on, and the three plate rings (outer, middle, inner) */
+    body { --tab: var(--coral); --on-tab: #fff; --tab-text: var(--coral-text); --p1: var(--peach); --p2: var(--plum); --p3: var(--indigo); --on-p3: #fff; }
+    body[data-hue="peach"]  { --tab: var(--peach); --on-tab: var(--on-peach); --tab-text: var(--peach-text); --p1: #f64668; }
+    body[data-hue="plum"]   { --tab: var(--plum); --tab-text: var(--plum-text); --p1: #f64668; --p2: var(--peach); }
+    body[data-hue="indigo"] { --tab: var(--indigo); --tab-text: var(--indigo-text); --p1: var(--plum); --p2: #f64668; --p3: var(--peach); --on-p3: var(--on-peach); }
+    body[data-hue="ink"]    { --tab: #51385a; --tab-text: var(--text2); --p1: var(--indigo); --p2: var(--plum); --p3: #f64668; }
+
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
-
-    /* ── TICK POP FEEDBACK ── */
-    @keyframes tickPop {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.28); }
-      70% { transform: scale(0.92); }
-      100% { transform: scale(1); }
-    }
-    @keyframes rowFlash {
-      0% { background: var(--surface2); }
-      30% { background: var(--green-dim); }
-      100% { background: var(--surface2); }
-    }
-    @keyframes checkBurst {
-      0% { box-shadow: 0 0 0 0 rgba(254,150,119,0.55); }
-      100% { box-shadow: 0 0 0 12px rgba(254,150,119,0); }
-    }
-    .pop { animation: tickPop 0.35s var(--ease-spring); }
-    .burst { animation: checkBurst 0.5s ease-out; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; }
+    :focus-visible { outline: 3px solid var(--tab-text); outline-offset: 2px; }
 
     body {
       margin: 0;
-      font-family: var(--font);
+      font: 16px/1.45 var(--font);
       background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
-      padding-top: env(safe-area-inset-top);
-      overscroll-behavior: none;
+      padding-bottom: calc(var(--nav-h) + var(--safe-b) + 12px);
+      overscroll-behavior-y: none;
+      -webkit-text-size-adjust: 100%;
     }
+    .i { width: 1.25em; height: 1.25em; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 40% at 10% 0%, rgba(246,70,104,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 30% at 90% 100%, rgba(254,150,119,0.06) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
+    @keyframes tickPop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .pop { animation: tickPop 0.3s var(--ease-spring); }
 
-    .app {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 14px;
-      position: relative;
-      z-index: 1;
+    /* ── HEADER ── */
+    .statusbar { position: fixed; inset: 0 0 auto; height: var(--safe-t); background: var(--tab); z-index: 90; transition: background 0.3s; }
+    .band {
+      position: relative; overflow: hidden;
+      background: var(--tab); color: var(--on-tab);
+      padding-top: calc(var(--safe-t) + 20px);
+      transition: background 0.3s;
     }
+    .band-in { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 0 132px 20px 20px; min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .band-date { margin: 0 0 4px; font-size: 0.875rem; font-weight: 500; }
+    .band h1 { margin: 0; font: 700 2rem/1.05 var(--display); letter-spacing: -0.01em; white-space: pre-line; }
+    .band-sub { margin: 7px 0 0; font-size: 0.9375rem; font-weight: 500; }
+    .plate {
+      position: absolute; z-index: 0; right: max(-46px, calc(50% - 386px)); bottom: -40px;
+      width: 188px; height: 188px; border-radius: 50%;
+      background: radial-gradient(circle closest-side, var(--p3) 0 44%, var(--p2) 44.6% 72%, var(--p1) 72.6% 99%, transparent 99.6%);
+      color: var(--on-p3); display: grid; place-items: center;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .plate .i { width: 48px; height: 48px; stroke-width: 1.7; }
+    /* On Home the plate is the sun: rising, overhead, then setting */
+    body[data-sun="rise"] .plate { transform: translateY(26px); }
+    body[data-sun="high"] .plate { transform: translate(18px, -46px); }
+    body[data-sun="set"]  .plate { transform: translateY(18px); }
+    @media (max-width: 359px) { .band h1 { font-size: 1.75rem; } .plate { width: 160px; height: 160px; } .band-in { padding-right: 104px; } }
+    .band-bar { height: 5px; background: color-mix(in srgb, var(--on-tab) 24%, transparent); position: relative; z-index: 1; }
+    .band-bar div { height: 100%; width: 0; background: var(--on-tab); transition: width 0.45s var(--ease-out); }
 
-    /* HEADER */
-    .header {
-      margin: 14px 0 12px;
-      background: var(--surface);
-      border: 1px solid var(--border2);
-      border-radius: 20px;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-    .header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(246,70,104,0.10) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .header-title { flex: 1; position: relative; }
-    .header-eyebrow {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text3);
-      margin-bottom: 5px;
-      font-family: var(--mono);
-    }
-    .header h1 {
-      margin: 0 0 5px;
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .header-sub { margin: 0; font-size: 0.8rem; color: var(--text3); }
-    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; position: relative; }
-    .header-badge {
-      background: var(--accent-dim);
-      border: 1px solid rgba(246,70,104,0.35);
-      border-radius: 12px;
-      padding: 7px 13px;
-      text-align: center;
-      min-width: 58px;
-    }
-    .header-badge .badge-num { font-size: 1.25rem; font-weight: 700; color: var(--accent); font-family: var(--mono); line-height: 1; }
-    .header-badge .badge-lbl { font-size: 0.62rem; color: var(--text2); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .app { max-width: 680px; margin: 0 auto; padding: 14px 14px 0; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel.active > .card { animation: rise 0.35s var(--ease-out) backwards; }
+    .panel.active > .card:nth-child(2) { animation-delay: 0.04s; }
+    .panel.active > .card:nth-child(n+3) { animation-delay: 0.08s; }
 
-    /* BOTTOM NAV (5 ITEMS) */
+    /* ── CARDS ── */
+    .card { background: var(--surface); border-radius: var(--r-lg); padding: 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .card-title { font: 600 1.1875rem/1.2 var(--display); margin: 0; }
+    .card-title + * { margin-top: 12px; }
+    .card-title + .card-sub, #syncCard .card-sub { margin-top: 8px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-height: 32px; }
+    .card-head > * { margin-top: 0 !important; }
+    .card-head-actions { display: flex; gap: 4px; margin-right: -8px; }
+    .card-sub { color: var(--text2); font-size: 0.9375rem; margin: 0 0 14px; line-height: 1.5; }
+    .count { white-space: nowrap; color: var(--text3); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+    .note { font-size: 0.875rem; color: var(--text3); margin: 12px 0 0; line-height: 1.5; }
+
+    /* ── BUTTONS ── */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn-row:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 18px; border-radius: var(--r);
+      font-weight: 600; font-size: 1rem; white-space: nowrap;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); opacity: 0.88; }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn-primary { background: var(--coral); color: #fff; }
+    .btn-green { background: var(--peach); color: var(--on-peach); }
+    .btn-secondary { background: var(--surface2); color: var(--text); }
+    .btn-red { background: none; color: var(--coral-text); box-shadow: inset 0 0 0 1.5px currentColor; }
+    .btn-ghost { color: var(--text2); }
+    .btn-sm { min-height: 40px; padding: 0 14px; font-size: 0.9375rem; border-radius: 12px; }
+    .btn-sm.btn-ghost { padding: 0 10px; }
+    .btn-wide { width: 100%; }
+    .btn-icon { width: 48px; padding: 0; flex: none; }
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+      margin: -8px -10px -8px 0; color: var(--text3); border-radius: 50%;
+    }
+    .icon-btn .i { width: 20px; height: 20px; }
+    @media (hover: hover) { .btn:hover { opacity: 0.92; } .btn-ghost:hover, .icon-btn:hover { background: var(--surface2); opacity: 1; } }
+
+    /* ── FORM FIELDS ── (16px so iPhone never zooms in on focus) */
+    .input-row { display: flex; gap: 8px; }
+    input:not([type="checkbox"]), select, textarea {
+      width: 100%; min-width: 0; min-height: 48px; padding: 11px 14px;
+      font-size: 16px; color: var(--text);
+      background: var(--surface2); border: 1.5px solid transparent; border-radius: var(--r);
+      outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.15s;
+    }
+    input:not([type="checkbox"]):focus, select:focus, textarea:focus { border-color: var(--tab-text); }
+    ::placeholder { color: var(--text3); opacity: 1; }
+    select {
+      cursor: pointer; padding-right: 38px; text-overflow: ellipsis;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text3) 50%), linear-gradient(-45deg, transparent 50%, var(--text3) 50%);
+      background-size: 6px 6px; background-position: right 19px center, right 14px center; background-repeat: no-repeat;
+    }
+    textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+    .search { position: relative; margin-bottom: 8px; }
+    .search .i { position: absolute; left: 14px; top: 14px; width: 20px; height: 20px; color: var(--text3); pointer-events: none; }
+    .search input { padding-left: 44px; }
+
+    /* ── ROWS: one flat list style for shopping, routines, picks, plans and suggestions ── */
+    .shop-item, .routine-item, .selected-meal-row, .suggest-row, .week-row, .plan-row {
+      display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px 0;
+      border-top: 1px solid var(--line);
+    }
+    .shop-item:first-child, .routine-item:first-child, .selected-meal-row:first-child, .suggest-row:first-child, .week-row:first-child, .plan-row:first-child { border-top: 0; }
+    .shop-item, .routine-item { cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .shop-item-main, .routine-main, .suggest-main { flex: 1; min-width: 0; }
+    .shop-item-name, .routine-name, .suggest-name, .selected-meal-name { font-weight: 500; overflow-wrap: anywhere; line-height: 1.3; }
+    .selected-meal-name { flex: 1; min-width: 0; }
+    .shop-item-by, .routine-time, .suggest-why { font-size: 0.8125rem; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+
+    .shop-check, .routine-check {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line2); flex: none;
+      display: grid; place-items: center; transition: background 0.15s, border-color 0.15s;
+    }
+    .shop-check .i, .routine-check .i { width: 16px; height: 16px; stroke-width: 3.2; opacity: 0; color: var(--on-peach); }
+    .ticked .shop-check, .done .routine-check { background: var(--peach); border-color: var(--peach); }
+    .ticked .shop-check .i, .done .routine-check .i { opacity: 1; }
+    .ticked .shop-item-name, .done .routine-name { color: var(--text3); text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 400; }
+    .list-divider { font-size: 0.875rem; font-weight: 600; color: var(--text3); padding: 16px 0 6px; border-top: 1px solid var(--line); }
+    .list-divider:first-child { border-top: 0; padding-top: 4px; }
+    .list-divider + .shop-item { border-top: 0; }
+
+    /* A long name with a quantity: the stepper drops to its own line */
+    .shop-item.long { flex-wrap: wrap; row-gap: 6px; }
+    .shop-item.long .shop-item-main { flex-basis: calc(100% - 90px); }
+    .shop-item.long .qty { order: 3; margin: 0 0 4px 38px; }
+    .qty { display: flex; align-items: center; flex: none; background: var(--surface2); border-radius: 999px; }
+    .qty-num { font-weight: 600; font-size: 0.9375rem; min-width: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+    .qty-btn { display: grid; place-items: center; width: 38px; height: 38px; color: var(--text2); }
+    .qty-btn .i { width: 16px; height: 16px; stroke-width: 2.6; }
+
+    .empty-state { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 22px 16px; color: var(--text3); font-size: 0.9375rem; }
+    .empty-state .i { width: 34px; height: 34px; stroke-width: 1.6; color: var(--tab-text); }
+
+    .mini-bar { height: 5px; border-radius: 3px; background: var(--surface2); overflow: hidden; margin-bottom: 6px; }
+    .mini-bar div { height: 100%; width: 0; border-radius: 3px; background: var(--peach); transition: width 0.45s var(--ease-out); }
+    .routine-complete { margin-top: 10px; padding: 13px; border-radius: var(--r); background: var(--peach); color: var(--on-peach); font-weight: 600; text-align: center; }
+    .routine-item.editing { cursor: default; }
+    .routine-add-row { margin-top: 10px; }
+
+    /* ── TONIGHT ── */
+    .tonight-card { background: var(--tonight); color: #fff; padding: 20px 18px; }
+    .tonight-card .card-title { font: 500 0.9375rem/1.2 var(--font); }
+    .tonight-meal { font: 700 1.875rem/1.08 var(--display); letter-spacing: -0.01em; text-wrap: balance; margin-top: 6px !important; }
+    .tonight-meal.empty { font-size: 1.5rem; }
+    .tonight-sub { font-size: 0.9375rem; margin-top: 8px; color: #dcdcf2; }
+    .tonight-sub:empty { display: none; }
+    .tonight-card .btn-row { margin-top: 16px; }
+    .tonight-card .btn-row:empty { display: none; }
+    .tonight-card .btn-secondary { background: rgba(255,255,255,0.16); color: #fff; }
+    .plan-row { min-height: 42px; padding: 6px 0; width: 100%; text-align: left; }
+    .plan-day { width: 2.75rem; flex: none; font-weight: 600; color: var(--text3); }
+    .plan-meal { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .plan-meal.none { color: var(--text3); }
+    .plan-row.today .plan-day, .week-row.today .week-day { color: var(--coral-text); }
+    .plan-row.today .plan-meal { font-weight: 600; }
+
+    /* ── USUAL ITEMS ── */
+    .group-block { border-top: 1px solid var(--line); }
+    .group-block:first-child { border-top: 0; }
+    .group-header { display: flex; align-items: center; gap: 12px; min-height: 54px; width: 100%; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .group-header-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .group-icon { font-size: 1.25rem; width: 1.6rem; text-align: center; flex: none; }
+    .group-name { font-weight: 600; }
+    .group-chevron { color: var(--text3); transition: transform 0.2s; }
+    .group-block.open .group-chevron { transform: rotate(180deg); }
+    .group-body { display: none; padding: 2px 0 16px; }
+    .group-block.open .group-body { display: block; }
+    .group-add-row { display: flex; gap: 8px; margin-top: 12px; }
+    .group-add-row .btn { min-height: 48px; }
+
+    .pill-cloud, .meal-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill, .meal-pill {
+      display: inline-flex; align-items: center; gap: 6px; text-align: left;
+      min-height: 40px; padding: 7px 14px; border-radius: 20px; line-height: 1.25;
+      font-size: 0.9375rem; font-weight: 500; background: var(--surface2); color: var(--text);
+      transition: background 0.15s, transform 0.12s;
+    }
+    .pill:active, .meal-pill:active { transform: scale(0.96); }
+    .pill.added, .meal-pill.selected { background: var(--tab); color: var(--on-tab); font-weight: 600; }
+    .pill.added::before, .meal-pill.selected::before {
+      content: ''; width: 9px; height: 5px; margin-top: -3px; flex: none;
+      border: solid currentColor; border-width: 0 0 2.4px 2.4px; transform: rotate(-45deg);
+    }
+    .meal-pill.maxed:not(.selected) { opacity: 0.42; cursor: default; }
+    .meal-category-label { font-weight: 600; font-size: 0.9375rem; color: var(--text2); margin: 20px 0 10px; }
+    .meal-category-label:first-child { margin-top: 0; }
+
+    /* ── EDIT MODE ── */
+    .meal-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 18px; }
+    .meal-cat { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; color: var(--text2); flex: 1; min-width: 0; white-space: nowrap; }
+    .meal-cat select { min-height: 44px; flex: 1; padding-block: 8px; }
+    .edit-hint { font-size: 0.9375rem; color: var(--text2); background: var(--surface2); border-radius: var(--r); padding: 11px 14px; margin-bottom: 14px; }
+    .pill.editing, .meal-pill.editing { padding: 0; gap: 0; background: none; box-shadow: inset 0 0 0 1.5px var(--line2); }
+    .pill-name { padding: 8px 2px 8px 14px; min-height: 40px; text-align: left; }
+    .pill-del { display: grid; place-items: center; width: 38px; min-height: 40px; color: var(--coral-text); }
+    .pill-del .i { width: 16px; height: 16px; stroke-width: 2.6; }
+    .cat-edit, .group-tools { display: inline-flex; align-items: center; gap: 6px; }
+    .cat-edit button, .group-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; padding: 0 11px; border-radius: 12px; background: var(--surface2); font-weight: 600; }
+    .cat-edit .i, .group-tools .i { width: 17px; height: 17px; }
+    .new-group-btn { margin-top: 8px; }
+
+    /* ── DINNER: ingredients and week plan ── */
+    .ingr-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 20px; background: var(--surface2); color: var(--text2); flex: none; font-size: 0.9375rem; font-weight: 600; }
+    .ingr-btn .i { width: 18px; height: 18px; }
+    .ingr-btn.open { background: var(--tab); color: var(--on-tab); }
+    .ingr-panel { padding: 4px 0 16px; }
+    .ingr-panel textarea, .ingr-panel input { margin-bottom: 12px; }
+    .ingr-label { display: block; font-size: 0.9375rem; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
+    .ingr-label input { margin-top: 6px; }
+    .week-row { padding: 5px 0; }
+    .week-day { width: 2.75rem; flex: none; font-weight: 600; color: var(--text3); }
+    .week-row select { min-height: 44px; padding-block: 8px; }
+    .week-row:not(.has-meal) select { color: var(--text3); }
+
+    /* ── BOTTOM NAV ── */
     .nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      z-index: 100;
+      position: fixed; inset: auto 0 0; z-index: 100; display: flex; justify-content: center;
+      padding: 0 4px var(--safe-b); height: calc(var(--nav-h) + var(--safe-b));
+      background: var(--surface); border-top: 1px solid var(--line);
     }
-    .nav-btn {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      border: none;
-      background: none;
-      color: var(--text3);
-      cursor: pointer;
-      padding: 8px 2px 6px;
-      transition: color 0.18s;
-      position: relative;
-      min-width: 0;
-    }
-    .nav-btn.active { color: var(--accent); }
-    .nav-btn[data-panel="home"].active { color: var(--green); }
-    .nav-btn[data-panel="breakfast"].active { color: var(--orange); }
-    .nav-btn[data-panel="lunch"].active { color: var(--teal); }
-    .nav-btn[data-panel="dinner"].active { color: var(--indigo); }
-    .nav-btn::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 2px;
-      background: currentColor;
-      border-radius: 0 0 2px 2px;
-      transition: width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .nav-btn.active::after { width: 26px; }
-    .nav-icon { font-size: 1.1rem; line-height: 1; transition: transform 0.22s var(--ease-spring); }
-    .nav-btn.active .nav-icon { transform: translateY(-2px) scale(1.12); }
-    .nav-label { font-size: 0.55rem; font-weight: 600; letter-spacing: 0.02em; }
+    .nav-btn { flex: 1; max-width: 112px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; color: var(--text3); }
+    .nav-icon { display: grid; place-items: center; width: 46px; height: 30px; border-radius: 15px; transition: background 0.2s; }
+    .nav-icon .i { width: 23px; height: 23px; }
+    .nav-label { font-size: 0.6875rem; font-weight: 600; line-height: 1; }
+    .nav-btn.active { color: var(--text); }
+    .nav-btn.active .nav-icon { background: var(--tab); color: var(--on-tab); }
     .nav-badge {
-      position: absolute;
-      top: 4px;
-      right: calc(50% - 16px);
-      background: var(--red);
-      color: #fff;
-      font-size: 0.55rem;
-      font-weight: 700;
-      min-width: 14px;
-      height: 14px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 3px;
-      font-family: var(--mono);
+      position: absolute; top: 5px; left: calc(50% + 7px); min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 9px; background: var(--coral); color: #fff; box-shadow: 0 0 0 2px var(--surface);
+      font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums;
     }
     .nav-badge:empty { display: none; }
 
-    .panel { display: none; }
-    .panel.active { display: block; animation: panelIn 0.32s var(--ease-out); }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .panel.active > .card {
-      animation: cardIn 0.4s var(--ease-out) backwards;
-    }
-    .panel.active > .card:nth-child(1) { animation-delay: 0.02s; }
-    .panel.active > .card:nth-child(2) { animation-delay: 0.07s; }
-    .panel.active > .card:nth-child(3) { animation-delay: 0.12s; }
-    .panel.active > .card:nth-child(4) { animation-delay: 0.17s; }
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-    .card-title {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text3);
-      margin: 0 0 12px;
-      font-family: var(--mono);
-    }
-    .card-sub { color: var(--text2); font-size: 0.84rem; margin: 0 0 14px; line-height: 1.5; }
-
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .btn-row:last-child { margin-bottom: 0; }
-    .btn {
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.12s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      font-family: var(--font);
-    }
-    .btn:active { transform: scale(0.96); opacity: 0.85; }
-    .btn-primary { background: linear-gradient(135deg, #f85e7c 0%, var(--accent) 100%); color: #fff; flex: 1; justify-content: center; box-shadow: 0 2px 10px rgba(246,70,104,0.35); }
-    .btn-secondary { background: var(--surface2); color: var(--text2); border: 1px solid var(--border2); }
-    .btn-green { background: linear-gradient(135deg, var(--green-hi) 0%, var(--green) 100%); color: var(--on-green); flex: 1; justify-content: center; box-shadow: 0 2px 10px rgba(254,150,119,0.3); }
-    .btn-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(240,84,84,0.2); }
-    .btn-ghost { background: transparent; color: var(--text3); border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 10px; font-size: 0.8rem; }
-
-    .input-row { display: flex; gap: 8px; }
-    input[type="text"], input[type="email"], input[type="password"], input[type="url"], select, textarea {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border2);
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-size: 0.95rem;
-      color: var(--text);
-      font-family: var(--font);
-      outline: none;
-      transition: border-color 0.15s;
-      -webkit-appearance: none;
-    }
-    input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="url"]:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-    input::placeholder { color: var(--text3); }
-    select { appearance: none; -webkit-appearance: none; cursor: pointer; }
-    textarea { min-height: 100px; resize: vertical; }
-
-    .shop-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 6px;
-      transition: opacity 0.2s;
-      cursor: pointer;
-      user-select: none;
-    }
-    .shop-item.ticked { opacity: 0.45; }
-    .shop-item.ticked .shop-item-name { text-decoration: line-through; color: var(--text3); }
-    .shop-check {
-      width: 22px; height: 22px; border-radius: 50%;
-      border: 2px solid var(--border2); flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .shop-item.ticked .shop-check { background: var(--green); border-color: var(--green); }
-    .shop-check-tick { display: none; color: #fff; font-size: 0.75rem; font-weight: 700; }
-    .shop-item.ticked .shop-check-tick { display: block; }
-    .shop-item-main { flex: 1; min-width: 0; }
-    .shop-item-name { font-size: 0.95rem; overflow-wrap: anywhere; }
-    .shop-item-by { font-size: 0.72rem; color: var(--text3); margin-top: 2px; }
-    .qty {
-      display: flex; align-items: center; flex-shrink: 0;
-      background: var(--surface3); border: 1px solid var(--border2); border-radius: 999px;
-    }
-    .qty-num { font-family: var(--mono); font-size: 0.8rem; font-weight: 600; min-width: 26px; text-align: center; color: var(--text); }
-    .qty-btn {
-      background: none; border: none; color: var(--text2); cursor: pointer;
-      min-width: 36px; min-height: 36px; font-size: 1.05rem; line-height: 1; padding: 0;
-    }
-    .shop-item-del {
-      background: none; border: none; color: var(--text3);
-      cursor: pointer; padding: 4px 6px; border-radius: 6px; font-size: 1rem;
-    }
-
-    .empty-state { text-align: center; padding: 28px 16px; color: var(--text3); font-size: 0.9rem; }
-    .empty-icon { font-size: 2rem; margin-bottom: 8px; }
-
-    /* iPhone zooms the page into any text box under 16px — stop that on iOS only */
-    @supports (-webkit-touch-callout: none) {
-      input, select, textarea { font-size: 16px !important; }
-    }
-    .search-row { margin-bottom: 10px; }
-    input[type="search"] {
-      width: 100%; background: var(--surface2); border: 1px solid var(--border2);
-      border-radius: var(--radius-sm); padding: 11px 13px; font-size: 1rem; color: var(--text);
-      font-family: var(--font); outline: none; -webkit-appearance: none; appearance: none;
-    }
-    input[type="search"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-    .group-block { margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
-    .group-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; background: var(--surface2);
-      cursor: pointer; user-select: none; gap: 8px;
-    }
-    .group-header-left { display: flex; align-items: center; gap: 10px; flex: 1; }
-    .group-icon { font-size: 1.1rem; flex-shrink: 0; }
-    .group-name { font-size: 0.9rem; font-weight: 600; }
-    .group-chevron { color: var(--text3); font-size: 0.8rem; transition: transform 0.2s; }
-    .group-block.open .group-chevron { transform: rotate(180deg); }
-    .group-body { display: none; padding: 12px 14px; background: var(--surface); border-top: 1px solid var(--border); }
-    .group-block.open .group-body { display: block; }
-
-    .pill-cloud { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
-    .pill {
-      border: 1px solid var(--border2); border-radius: 999px;
-      padding: 7px 13px; font-size: 0.82rem; font-weight: 500;
-      background: var(--surface2); color: var(--text2);
-      cursor: pointer; transition: all 0.15s;
-    }
-    .pill:active { transform: scale(0.95); }
-    .pill.added { background: var(--green-dim); border-color: rgba(254,150,119,0.45); color: var(--green); }
-    .group-add-row { display: flex; gap: 7px; margin-top: 8px; }
-    .group-add-row input { flex: 1; font-size: 0.85rem; padding: 8px 11px; }
-
-    .meal-category-label {
-      font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text3); font-family: var(--mono);
-      margin: 14px 0 8px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .meal-category-label:first-child { margin-top: 0; }
-    .meal-category-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    .meal-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .meal-pill {
-      border: 1px solid var(--border2); border-radius: 999px;
-      padding: 8px 14px; font-size: 0.85rem; font-weight: 500;
-      background: var(--surface2); color: var(--text2);
-      cursor: pointer; transition: all 0.18s;
-    }
-    .meal-pill:active { transform: scale(0.96); }
-    .meal-pill.selected {
-      background: var(--accent-dim); border-color: rgba(246,70,104,0.45);
-      color: var(--accent); font-weight: 600;
-    }
-    .meal-pill.selected.theme-orange {
-      background: var(--orange-dim); border-color: rgba(254,150,119,0.45); color: var(--orange);
-    }
-    .meal-pill.selected.theme-teal {
-      background: var(--teal-dim); border-color: rgba(152,64,99,0.5); color: var(--teal-text);
-    }
-    .meal-pill.selected.theme-indigo {
-      background: var(--indigo-dim); border-color: rgba(109,112,168,0.5); color: var(--indigo-text);
-    }
-    .meal-pill.maxed:not(.selected) { opacity: 0.4; cursor: default; }
-
-    .selected-strip { display: flex; flex-direction: column; gap: 6px; }
-    .selected-meal-row {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 13px; background: var(--surface2);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      animation: slideIn 0.18s ease;
-    }
-    @keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-    .selected-meal-num { font-size: 0.75rem; font-weight: 700; color: var(--accent); font-family: var(--mono); min-width: 22px; }
-    .selected-meal-num.theme-orange { color: var(--orange); }
-    .selected-meal-num.theme-teal { color: var(--teal-text); }
-    .selected-meal-num.theme-indigo { color: var(--indigo-text); }
-    .selected-meal-name { flex: 1; font-size: 0.9rem; }
-    .selected-meal-del {
-      background: none; border: none; color: var(--text3);
-      cursor: pointer; font-size: 1rem; padding: 3px 6px; border-radius: 6px;
-    }
-
-    .meal-counter { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .meal-counter-track { flex: 1; height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
-    .meal-counter-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.45s var(--ease-spring); position: relative; overflow: hidden; }
-    .meal-counter-fill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-      transform: translateX(-100%);
-      animation: shimmer 2.6s ease-in-out infinite;
-    }
-    @keyframes shimmer {
-      0%, 55% { transform: translateX(-100%); }
-      100% { transform: translateX(320%); }
-    }
-    .meal-counter-fill.theme-orange { background: var(--orange); }
-    .meal-counter-fill.theme-teal { background: var(--teal); }
-    .meal-counter-fill.theme-indigo { background: var(--indigo); }
-    .meal-counter-label { font-size: 0.78rem; font-weight: 700; color: var(--accent); font-family: var(--mono); min-width: 32px; text-align: right; }
-    .meal-counter-label.theme-orange { color: var(--orange); }
-    .meal-counter-label.theme-teal { color: var(--teal); }
-    .meal-counter-label.theme-indigo { color: var(--indigo-text); }
-
-    .week-grid { display: flex; flex-direction: column; gap: 8px; }
-    .week-row {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 11px 13px;
-    }
-    .week-day {
-      font-size: 0.78rem; font-weight: 700; color: var(--text3);
-      min-width: 34px; text-transform: uppercase;
-      letter-spacing: 0.07em; font-family: var(--mono);
-    }
-    .week-row select { flex: 1; padding: 6px 10px; font-size: 0.88rem; background: var(--surface3); border-radius: 8px; }
-    .week-row.has-meal { border-color: rgba(246,70,104,0.3); }
-    .week-row.has-meal .week-day { color: var(--accent); }
-
-    .stat-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .stat-chip {
-      flex: 1; min-width: 0;
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;
-    }
-    .stat-chip .sv { font-size: 1.15rem; font-weight: 700; font-family: var(--mono); line-height: 1; }
-    .stat-chip .sl { font-size: 0.62rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
-    .stat-chip.accent .sv { color: var(--accent); }
-    .stat-chip.amber .sv { color: var(--amber); }
-    .stat-chip.orange .sv { color: var(--orange); }
-    .stat-chip.teal .sv { color: var(--teal); }
-    .stat-chip.indigo .sv { color: var(--indigo); }
-
-    .footer-note { text-align: center; color: var(--text3); font-size: 0.78rem; margin: 6px 0 14px; line-height: 1.5; }
-
+    /* ── TOAST ── */
     .toast {
-      position: fixed;
-      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--surface3); border: 1px solid var(--border2);
-      border-radius: 999px; padding: 10px 18px;
-      font-size: 0.85rem; font-weight: 600; color: var(--text);
-      z-index: 400; opacity: 0;
-      transition: opacity 0.2s, transform 0.2s;
-      pointer-events: none; white-space: nowrap;
-      max-width: calc(100vw - 32px);
-      display: flex; align-items: center; gap: 12px;
+      position: fixed; z-index: 400; left: 50%; bottom: calc(var(--nav-h) + var(--safe-b) + 14px);
+      transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 28px); width: max-content;
+      min-height: 46px; padding: 0 18px; border-radius: 23px;
+      background: var(--text); color: var(--bg); font-size: 0.9375rem; font-weight: 500; white-space: nowrap;
+      transition: opacity 0.2s, transform 0.25s var(--ease-out);
     }
     .toast-msg { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-    .toast-action {
-      background: none; border: none; padding: 0; flex-shrink: 0;
-      color: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-action { min-height: 46px; font-weight: 700; flex: none; text-decoration: underline; text-underline-offset: 3px; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .toast.show.has-action { pointer-events: auto; }
-    /* With a sheet open, the bottom is full of buttons — show toasts at the top instead */
-    body:has(.sheet-backdrop:not([hidden])) .toast {
-      bottom: auto; top: calc(env(safe-area-inset-top) + 16px);
-      transform: translateX(-50%) translateY(-20px);
-    }
-    body:has(.sheet-backdrop:not([hidden])) .toast.show { transform: translateX(-50%) translateY(0); }
+    /* With a sheet open the bottom is full of buttons, so show toasts at the top */
+    body:has(.sheet-backdrop:not([hidden])) .toast { bottom: auto; top: calc(var(--safe-t) + 14px); }
 
-    .spacer { height: 8px; }
-
-    /* ── HOME TILES ── */
-    .tile-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .tile {
-      background: var(--surface2);
-      border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      padding: 18px 14px;
-      cursor: pointer;
-      transition: transform 0.18s var(--ease-spring), border-color 0.18s, box-shadow 0.18s;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
-      font-family: var(--font);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-    .tile:active { transform: scale(0.95); }
-    .tile.theme-shop:active { box-shadow: 0 4px 18px rgba(246,70,104,0.28); border-color: rgba(246,70,104,0.45); }
-    .tile.theme-breakfast:active { box-shadow: 0 4px 18px rgba(254,150,119,0.28); border-color: rgba(254,150,119,0.45); }
-    .tile.theme-lunch:active { box-shadow: 0 4px 18px rgba(152,64,99,0.32); border-color: rgba(152,64,99,0.5); }
-    .tile.theme-dinner:active { box-shadow: 0 4px 18px rgba(109,112,168,0.32); border-color: rgba(109,112,168,0.5); }
-    .tile::before {
-      content: '';
-      position: absolute;
-      top: -30px;
-      right: -30px;
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      opacity: 0.12;
-      transition: opacity 0.2s;
-    }
-    .tile:hover::before { opacity: 0.2; }
-    .tile.theme-shop::before { background: var(--accent); }
-    .tile.theme-breakfast::before { background: var(--orange); }
-    .tile.theme-lunch::before { background: var(--teal); }
-    .tile.theme-dinner::before { background: var(--indigo); }
-    .tile-icon {
-      font-size: 1.9rem;
-      line-height: 1;
-      position: relative;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-    }
-    .tile-label {
-      font-size: 0.95rem;
-      font-weight: 700;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .tile-label::after {
-      content: '→';
-      font-size: 0.85rem;
-      color: var(--text3);
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .tile:active .tile-label::after { opacity: 1; transform: translateX(0); }
-    .tile-sub {
-      font-size: 0.72rem;
-      color: var(--text3);
-      font-family: var(--mono);
-      letter-spacing: 0.04em;
-      position: relative;
-    }
-
-    /* ── ROUTINE ITEMS ── */
-    .routine-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 6px;
-      cursor: pointer;
-      user-select: none;
-      transition: opacity 0.2s, border-color 0.2s;
-    }
-    .routine-item.done { opacity: 0.55; border-color: rgba(254,150,119,0.22); }
-    .routine-item.done .routine-name { text-decoration: line-through; color: var(--text3); }
-    .routine-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--surface3);
-      border: 1px solid var(--border2);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-family: var(--mono);
-      color: var(--text3);
-      transition: all 0.2s;
-    }
-    .routine-item.done .routine-num {
-      background: var(--green);
-      border-color: var(--green);
-      color: var(--on-green);
-    }
-    .routine-main { flex: 1; min-width: 0; }
-    .routine-name { font-size: 0.95rem; font-weight: 500; }
-    .routine-time { font-size: 0.74rem; color: var(--text3); margin-top: 2px; font-family: var(--mono); }
-    .routine-item.done .routine-time { text-decoration: none; }
-    .routine-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--border2);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .routine-item.done .routine-check {
-      background: var(--green);
-      border-color: var(--green);
-    }
-    .routine-check-tick { display: none; color: #fff; font-size: 0.75rem; font-weight: 700; }
-    .routine-item.done .routine-check-tick { display: block; }
-
-    .routine-del {
-      background: none; border: none; color: var(--text3);
-      cursor: pointer; padding: 4px 6px; border-radius: 6px; font-size: 1rem;
-    }
-    .routine-item.editing { cursor: default; }
-    .routine-add-row { margin-top: 8px; }
-    .routine-add-row input { font-size: 0.85rem; padding: 8px 11px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .card-head-actions { display: flex; gap: 6px; }
-
-    /* ── BOTTOM SHEETS (share / receive) ── */
-    .sheet-backdrop {
-      position: fixed; inset: 0; z-index: 300;
-      background: rgba(10,11,20,0.62);
-      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-      display: flex; align-items: flex-end; justify-content: center;
-      animation: fadeIn 0.2s ease;
-    }
+    /* ── SHEETS ── */
+    .sheet-backdrop { position: fixed; inset: 0; z-index: 300; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; animation: fadeIn 0.2s ease; }
     .sheet {
-      width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border2); border-bottom: none;
-      border-radius: 22px 22px 0 0;
-      padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
-      box-shadow: var(--shadow-lg);
-      animation: sheetUp 0.32s var(--ease-out);
+      width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto; background: var(--surface);
+      border-radius: 26px 26px 0 0; padding: 10px 18px calc(16px + var(--safe-b));
+      box-shadow: var(--shadow-up); animation: sheetUp 0.32s var(--ease-out);
     }
-    .sheet-handle { width: 38px; height: 4px; border-radius: 2px; background: var(--surface3); margin: 0 auto 14px; }
-    .qr-frame {
-      background: #fff; border-radius: 16px; padding: 10px;
-      width: min(100%, 220px); aspect-ratio: 1; margin: 0 auto 12px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .qr-frame svg { width: 100%; height: 100%; display: block; }
-    .sheet-warn {
-      background: var(--amber-dim); border: 1px solid rgba(254,150,119,0.35);
-      color: var(--text2); border-radius: var(--radius-sm);
-      padding: 10px 12px; font-size: 0.78rem; line-height: 1.5; margin-bottom: 12px;
-    }
-    .done-hero { font-size: 1.05rem; font-weight: 600; margin: 0 0 14px; line-height: 1.4; }
-    .done-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .done-option {
-      display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
-      background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 2px; background: var(--line2); margin: 0 auto 16px; }
+    .sheet .card-title { font-size: 1.5rem; font-weight: 700; }
+    .sheet-close { width: 100%; margin-top: 4px; }
+    /* Questions sit near the top, so the keyboard never covers them */
+    .sheet-backdrop.ask { align-items: flex-start; padding: calc(var(--safe-t) + 11vh) 16px 0; }
+    .ask .sheet { border-radius: 26px; padding: 22px 18px 18px; animation: rise 0.25s var(--ease-out); }
+    .ask .card-title + input, .ask [hidden] + input { margin-top: 14px; }
+    .ask .card-sub { margin-bottom: 16px; }
+    .ask .btn-row { margin-top: 14px; }
+    .ask .btn-row .btn { flex: 1; }
+
+    .done-hero { font-size: 1.0625rem; color: var(--text2); margin-bottom: 8px; }
+    .done-options { margin-bottom: 16px; }
+    .done-option { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px solid var(--line); cursor: pointer; }
+    .done-option:first-child { border-top: 0; }
     .done-option.is-fixed { cursor: default; }
-    .done-option input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--green); flex-shrink: 0; }
-    .done-option span { display: flex; flex-direction: column; gap: 3px; font-size: 0.92rem; }
-    .done-option small { color: var(--text3); font-size: 0.78rem; line-height: 1.4; }
-    .sheet-wide { width: 100%; justify-content: center; margin-bottom: 4px; }
-    .sheet-close { width: 100%; justify-content: center; margin-top: 4px; }
-    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .done-option input { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; flex: none; border: 2px solid var(--line2); border-radius: 8px; display: grid; place-items: center; cursor: inherit; }
+    .done-option input:checked { background: var(--peach); border-color: var(--peach); }
+    .done-option input:checked::after { content: ''; width: 12px; height: 6px; margin-top: -4px; border: solid var(--on-peach); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+    .done-option b { display: block; font-weight: 600; }
+    .done-option small { display: block; color: var(--text3); font-size: 0.875rem; line-height: 1.4; margin-top: 2px; }
 
-    /* ── FAMILY SYNC ── */
-    .sync-chip {
-      font-size: 0.62rem; font-family: var(--mono); letter-spacing: 0.04em;
-      color: var(--text3); display: flex; align-items: center; gap: 5px; white-space: nowrap;
-    }
-    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text3); flex-shrink: 0; }
-    .sync-chip[data-state="synced"] .sync-dot { background: var(--ok); }
-    .sync-chip[data-state="saving"] .sync-dot { background: var(--amber); }
-    .sync-chip[data-state="error"] .sync-dot { background: var(--red); }
-    .sync-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .sync-form .btn { justify-content: center; }
-    .sync-status-row {
-      display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
-      font-size: 0.9rem; font-weight: 600;
-    }
-    .sync-msg { font-size: 0.8rem; color: var(--text2); line-height: 1.5; margin: 0 0 10px; min-height: 0; }
-    .sync-msg:empty { display: none; }
-    .sync-msg.error { color: var(--error-text); }
-    .sync-who { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
-    .sync-who-btn {
-      background: var(--surface2); border: 1px solid var(--border2); color: var(--text2);
-      border-radius: 8px; padding: 2px 8px; font-size: 0.8rem; cursor: pointer; line-height: 1.4;
-    }
-    .sync-name { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; font-size: 0.84rem; color: var(--text2); }
-    .sync-name small { color: var(--text3); }
-    details.sync-details { margin-bottom: 10px; }
-    details.sync-details summary { cursor: pointer; font-size: 0.84rem; color: var(--text2); padding: 6px 0; }
-    details.sync-details .sync-form { margin-top: 8px; }
+    .qr-frame { background: #fff; border-radius: 18px; padding: 8px; width: min(100%, 212px); aspect-ratio: 1; margin: 0 auto 14px; }
+    .qr-frame svg { width: 100%; height: 100%; display: block; }
+    .sheet-warn { background: var(--surface2); color: var(--text2); border-radius: var(--r); padding: 11px 14px; font-size: 0.9375rem; margin-bottom: 12px; }
 
-    /* ── TONIGHT + INGREDIENTS ── */
-    .tonight-card { background: linear-gradient(135deg, var(--indigo-dim), var(--surface) 70%); }
-    .tonight-meal { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-    .tonight-meal.empty { color: var(--text3); font-weight: 600; font-size: 1.05rem; }
-    .tonight-sub { font-size: 0.82rem; color: var(--text2); margin-top: 4px; }
-    .tonight-sub:empty { display: none; }
-    .ingr-btn {
-      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-      min-height: 36px; padding: 0 10px; border-radius: 999px; cursor: pointer;
-      background: var(--surface3); border: 1px solid var(--border2); color: var(--text2); font-size: 0.9rem;
-    }
-    .ingr-btn span { font-family: var(--mono); font-size: 0.72rem; }
-    .ingr-btn.open { border-color: var(--indigo); color: var(--indigo-text); }
-    .ingr-panel {
-      background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 12px; margin: -2px 0 4px;
-    }
-    .ingr-label { display: block; font-size: 0.78rem; color: var(--text2); margin-bottom: 6px; }
-    .ingr-panel textarea { min-height: 96px; margin-bottom: 8px; }
-    .recipe-label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-    .btn:disabled { opacity: 0.45; cursor: default; }
-
-    /* ── BARCODE SCANNING ── */
-    .scan-view {
-      position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000;
-      border-radius: var(--radius); overflow: hidden; margin-bottom: 10px;
-    }
+    .scan-view { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000; border-radius: var(--r-lg); overflow: hidden; margin-bottom: 12px; }
     .scan-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .scan-guide {
-      position: absolute; left: 10%; right: 10%; top: 30%; bottom: 30%;
-      border: 3px solid rgba(255,255,255,0.85); border-radius: 12px;
-      box-shadow: 0 0 0 999px rgba(0,0,0,0.35);
-    }
-    .scan-status { font-size: 0.88rem; color: var(--text2); text-align: center; margin-bottom: 12px; line-height: 1.5; }
+    .scan-guide { position: absolute; inset: 30% 10%; border: 3px solid var(--peach); border-radius: 14px; box-shadow: 0 0 0 999px rgba(0,0,0,0.4); }
+    .scan-status { font-size: 0.9375rem; color: var(--text2); text-align: center; margin-bottom: 12px; }
     .scan-status:empty { display: none; }
-    #scanResult { margin-bottom: 8px; }
-
-    /* ── SUGGESTIONS ── */
-    .suggest-row {
-      display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 6px;
-      background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    }
-    .suggest-main { flex: 1; min-width: 0; }
-    .suggest-name { font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
-    .suggest-why { font-size: 0.74rem; color: var(--text3); margin-top: 2px; line-height: 1.4; }
-    .suggest-row .btn { flex: 0 0 auto; }
-    .suggest-hide {
-      background: none; border: none; color: var(--text3); cursor: pointer;
-      min-width: 40px; min-height: 40px; font-size: 1.2rem; margin: -8px -8px -8px -4px;
-    }
+    #scanResult .btn-row { margin-top: 12px; }
+    #scanResult .btn { flex: 1; }
 
     /* ── SHOPPING MODE ── */
-    .shop-mode {
-      position: fixed; inset: 0; z-index: 250; background: var(--bg); overflow-y: auto;
-      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px);
-      animation: fadeIn 0.2s ease;
-    }
-    .shop-mode-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-    .shop-mode-title { font-size: 1.4rem; font-weight: 700; }
-    .shop-mode-progress { font-size: 0.9rem; color: var(--text2); margin-top: 2px; }
-    .shop-mode-bar { height: 6px; background: var(--surface3); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
-    .shop-mode-bar-fill { height: 100%; width: 0; background: var(--green); border-radius: 3px; transition: width 0.35s var(--ease-out); }
-    .shop-mode-awake { font-size: 0.78rem; color: var(--text3); margin-bottom: 10px; }
-    .sm-item {
-      display: flex; align-items: center; gap: 16px; width: 100%; text-align: left;
-      min-height: 68px; padding: 14px 16px; margin-bottom: 8px;
-      background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius);
-      color: var(--text); font-family: var(--font); font-size: 1.3rem; font-weight: 600; cursor: pointer;
-    }
-    .sm-item .shop-check { width: 30px; height: 30px; }
-    .sm-item .sm-name { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
-    .sm-item .sm-qty { font-family: var(--mono); font-size: 1.05rem; color: var(--accent); flex-shrink: 0; }
-    .sm-item.ticked { min-height: 52px; font-size: 1rem; font-weight: 500; opacity: 0.5; background: var(--surface2); }
+    .shop-mode { position: fixed; inset: 0; z-index: 250; background: var(--bg); overflow-y: auto; padding-bottom: calc(var(--safe-b) + 32px); animation: fadeIn 0.2s ease; }
+    .shop-mode-top { position: sticky; top: 0; z-index: 1; background: var(--coral); color: #fff; padding-top: calc(var(--safe-t) + 14px); }
+    .shop-mode-head { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 14px; }
+    .shop-mode-title { font: 700 1.75rem/1.05 var(--display); }
+    .shop-mode-progress { font-weight: 500; margin-top: 4px; }
+    .shop-mode .btn-secondary { background: rgba(255,255,255,0.2); color: #fff; }
+    .shop-mode-bar { height: 6px; background: rgba(255,255,255,0.25); }
+    .shop-mode-bar-fill { height: 100%; width: 0; background: #fff; transition: width 0.35s var(--ease-out); }
+    #shopModeList { max-width: 680px; margin: 0 auto; padding: 4px 16px 0; }
+    .shop-mode-awake { max-width: 680px; margin: 0 auto; padding: 12px 16px 0; font-size: 0.875rem; color: var(--text3); }
+    .sm-item { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
+    .sm-item .shop-check { width: 34px; height: 34px; }
+    .sm-item .shop-check .i { width: 20px; height: 20px; }
+    .sm-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .sm-qty { color: var(--coral-text); flex: none; }
+    .sm-item.ticked { min-height: 54px; font-size: 1.0625rem; font-weight: 400; color: var(--text3); }
     .sm-item.ticked .sm-name { text-decoration: line-through; }
-    .sm-item.ticked .shop-check { width: 24px; height: 24px; background: var(--green); border-color: var(--green); }
-    .sm-item.ticked .shop-check-tick { display: block; }
-    .sm-heading { font-size: 0.78rem; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin: 18px 0 8px; }
-    .sm-finished { text-align: center; padding: 24px 8px 8px; font-size: 1.15rem; font-weight: 600; }
-    .sm-finished .btn { width: 100%; justify-content: center; margin-top: 14px; }
+    .sm-item.ticked .shop-check { width: 26px; height: 26px; }
+    .sm-heading { font-weight: 600; font-size: 0.9375rem; color: var(--text3); margin: 24px 0 4px; }
+    .sm-finished { padding: 32px 0 8px; font: 700 1.75rem/1.15 var(--display); text-align: center; }
+    .sm-finished .btn { width: 100%; margin-top: 18px; font-family: var(--font); }
 
-    /* ── EDIT MODE + MEAL CATEGORIES ── */
-    .meal-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 14px; flex-wrap: wrap; }
-    .meal-cat { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text2); flex: 1; min-width: 0; }
-    .meal-cat select { width: auto; flex: 1; min-width: 0; padding: 7px 10px; font-size: 0.85rem; }
-    .edit-hint {
-      font-size: 0.8rem; color: var(--text2); background: var(--accent-dim); border: 1px dashed var(--accent);
-      border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px;
-    }
-    .pill.editing, .meal-pill.editing {
-      display: inline-flex; align-items: center; padding: 0; cursor: default;
-      border-style: dashed;
-    }
-    .pill-name {
-      background: none; border: none; color: inherit; font: inherit; cursor: pointer;
-      padding: 8px 2px 8px 13px; min-height: 36px; text-align: left;
-    }
-    .pill-del {
-      background: none; border: none; color: var(--red); cursor: pointer;
-      font-size: 1.1rem; min-width: 36px; min-height: 36px; padding: 0 4px;
-    }
-    .cat-edit { display: inline-flex; align-items: center; gap: 4px; }
-    .cat-edit button, .group-tools button {
-      background: var(--surface3); border: 1px solid var(--border2); color: var(--text2);
-      border-radius: 8px; min-width: 32px; min-height: 32px; cursor: pointer; font-size: 0.85rem;
-    }
-    .group-tools { display: inline-flex; gap: 6px; margin-right: 6px; }
-    .new-group-btn { margin-top: 4px; }
+    /* ── FAMILY SYNC ── */
+    .sync-chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 0.8125rem; font-weight: 600; }
+    .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text3); flex: none; }
+    .sync-chip .sync-dot { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+    .sync-chip[data-state="synced"] .sync-dot { background: currentColor; }
+    .sync-chip[data-state="error"] .sync-dot { background: currentColor; border-radius: 2px; }
+    .sync-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+    .sync-status-row { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-weight: 600; }
+    .sync-msg { font-size: 0.9375rem; color: var(--text2); margin: 0 0 12px; }
+    .sync-msg:empty { display: none; }
+    .sync-msg.error { color: var(--coral-text); }
+    .sync-who { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; max-width: 100%; }
+    .sync-who b { overflow-wrap: anywhere; }
+    .sync-who-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 11px; border-radius: 17px; background: var(--surface2); font-size: 0.875rem; font-weight: 600; }
+    .sync-name { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; font-size: 0.9375rem; color: var(--text2); }
+    .sync-name small { color: var(--text3); font-size: inherit; }
+    .sync-details { margin-bottom: 12px; }
+    .sync-details summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
 
-    /* Apple's minimum comfortable tap size is 44×44 */
-    .shop-item-del, .selected-meal-del, .routine-del {
-      min-width: 44px; min-height: 44px; margin: -10px -10px -10px 0;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.25rem;
-    }
-
-    .routine-complete {
-      text-align: center;
-      padding: 14px;
-      background: var(--green-dim);
-      border: 1px solid rgba(254,150,119,0.32);
-      border-radius: var(--radius-sm);
-      color: var(--green);
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-top: 8px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
-<body>
+<body data-hue="coral">
 
-<div class="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-1.7 8.4a2 2 0 0 1-2 1.6H6.700a2 2 0 0 1-2-1.600zM8 10l3-6M16 10l-3-6M9.500 14v2.500M14.500 14v2.500"/></symbol>
+  <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c3.600 0 6.500 5.300 6.500 10a6.500 6.500 0 0 1-13 0C5.500 8.300 8.400 3 12 3z"/><circle cx="12" cy="13.500" r="2.600"/></symbol>
+  <symbol id="i-sandwich" viewBox="0 0 24 24"><path d="M3 11 14.500 4.300a2 2 0 0 1 2.300.200L21 8.500V11zM3 11h18M3 15.500c1.500 0 1.500-1.500 3-1.500s1.500 1.500 3 1.500 1.500-1.500 3-1.500 1.500 1.500 3 1.500 1.500-1.500 3-1.500 1.500 1.500 3 1.500M3 19.500h18"/></symbol>
+  <symbol id="i-cutlery" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-1.500-3-5 0-3.500 1.500-6 3-6z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 19h18M6.500 15a5.500 5.500 0 0 1 11 0M12 3v3M4.500 7.500l1.700 1.700M19.500 7.500l-1.700 1.700"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M11 9v6M13.500 9v6M16.500 9v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.500 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.010M15.500 8.500h.010M12 12h.010M8.500 15.500h.010M15.500 15.500h.010" stroke-width="2.800"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .400l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.400l-3 3a4 4 0 0 0 5.700 5.700L12 17"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+</svg>
 
-  <div class="header">
-    <div class="header-title">
-      <div class="header-eyebrow" id="headerDate"></div>
-      <h1>Home Shopping</h1>
-      <div class="header-sub" id="headerSub">Ready to plan your week</div>
-    </div>
-    <div class="header-right">
-      <div class="header-badge">
-        <div class="badge-num" id="headerBadge">0</div>
-        <div class="badge-lbl">to get</div>
-      </div>
-      <div class="sync-chip" id="syncChip" hidden><span class="sync-dot"></span><span id="syncChipText"></span></div>
-    </div>
+<div class="statusbar"></div>
+<header class="band">
+  <div class="band-in">
+    <p class="band-date" id="headerDate"></p>
+    <h1 id="bandTitle">Home</h1>
+    <p class="band-sub" id="headerSub"></p>
+    <div class="sync-chip" id="syncChip" hidden><span class="sync-dot"></span><span id="syncChipText"></span></div>
   </div>
+  <div class="plate" id="plate"></div>
+  <div class="band-bar"><div id="bandBarFill"></div></div>
+</header>
+
+<main class="app">
 
   <!-- HOME -->
   <section id="panel-home" class="panel active">
 
     <div class="card tonight-card" id="tonightCard">
-      <div class="card-title">🍽️ Tonight's dinner</div>
+      <h2 class="card-title">Tonight’s dinner</h2>
       <div class="tonight-meal" id="tonightMeal"></div>
       <div class="tonight-sub" id="tonightSub"></div>
-      <div class="btn-row" id="tonightActions" style="margin-top:12px"></div>
+      <div class="btn-row" id="tonightActions"></div>
     </div>
 
     <div class="card" id="morningCard">
       <div class="card-head">
-        <div class="card-title" style="margin:0">☀️ Morning routine</div>
+        <h2 class="card-title">Morning routine</h2>
         <div class="card-head-actions">
+          <span class="count" id="morningCounterLabel" style="align-self:center;margin-right:4px"></span>
           <button class="btn btn-ghost btn-sm" data-edit-routine="morning">Edit</button>
           <button class="btn btn-ghost btn-sm" id="resetMorningBtn">Reset</button>
         </div>
       </div>
-      <div class="meal-counter">
-        <div class="meal-counter-track">
-          <div class="meal-counter-fill" id="morningCounterFill" style="width:0%;background:var(--green)"></div>
-        </div>
-        <div class="meal-counter-label" id="morningCounterLabel" style="color:var(--green)">0 / 4</div>
-      </div>
+      <div class="mini-bar"><div id="morningCounterFill"></div></div>
       <div id="morningItemsEl"></div>
       <div class="input-row routine-add-row" id="morningAddRow" hidden>
-        <input type="text" placeholder="Add a step…" />
-        <button class="btn btn-secondary btn-sm">Add</button>
+        <input type="text" placeholder="Add a step" aria-label="Add a step to the morning routine" />
+        <button class="btn btn-secondary">Add</button>
       </div>
-      <div id="morningCompleteEl" style="display:none" class="routine-complete">
-        ✓ Morning routine complete — have a great day
-      </div>
+      <div id="morningCompleteEl" class="routine-complete" hidden>Morning routine complete. Have a great day.</div>
     </div>
 
     <div class="card" id="eveningCard">
       <div class="card-head">
-        <div class="card-title" style="margin:0">🌙 Evening routine</div>
+        <h2 class="card-title">Evening routine</h2>
         <div class="card-head-actions">
+          <span class="count" id="eveningCounterLabel" style="align-self:center;margin-right:4px"></span>
           <button class="btn btn-ghost btn-sm" data-edit-routine="evening">Edit</button>
           <button class="btn btn-ghost btn-sm" id="resetEveningBtn">Reset</button>
         </div>
       </div>
-      <div class="meal-counter">
-        <div class="meal-counter-track">
-          <div class="meal-counter-fill" id="eveningCounterFill" style="width:0%;background:var(--evening)"></div>
-        </div>
-        <div class="meal-counter-label" id="eveningCounterLabel" style="color:var(--teal-text)">0 / 2</div>
-      </div>
+      <div class="mini-bar"><div id="eveningCounterFill"></div></div>
       <div id="eveningItemsEl"></div>
       <div class="input-row routine-add-row" id="eveningAddRow" hidden>
-        <input type="text" placeholder="Add a step…" />
-        <button class="btn btn-secondary btn-sm">Add</button>
+        <input type="text" placeholder="Add a step" aria-label="Add a step to the evening routine" />
+        <button class="btn btn-secondary">Add</button>
       </div>
-      <div id="eveningCompleteEl" class="routine-complete" style="display:none;background:var(--purple-dim);border-color:rgba(152,64,99,0.45);color:var(--teal-text)">
-        ✓ Evening routine complete — rest well
-      </div>
+      <div id="eveningCompleteEl" class="routine-complete" hidden>Evening routine complete. Rest well.</div>
     </div>
 
-    <div class="card">
-      <div class="card-title">Quick access</div>
-      <div class="tile-grid">
-        <button class="tile theme-shop" data-jump="shopping">
-          <div class="tile-icon">🛒</div>
-          <div class="tile-label">Shopping list</div>
-          <div class="tile-sub" id="tileShopSub">0 to get</div>
-        </button>
-        <button class="tile theme-breakfast" data-jump="breakfast">
-          <div class="tile-icon">🍳</div>
-          <div class="tile-label">Breakfast</div>
-          <div class="tile-sub" id="tileBreakfastSub">0 picked</div>
-        </button>
-        <button class="tile theme-lunch" data-jump="lunch">
-          <div class="tile-icon">🥪</div>
-          <div class="tile-label">Lunch</div>
-          <div class="tile-sub" id="tileLunchSub">0 picked</div>
-        </button>
-        <button class="tile theme-dinner" data-jump="dinner">
-          <div class="tile-icon">🍴</div>
-          <div class="tile-label">Dinner</div>
-          <div class="tile-sub" id="tileDinnerSub">0 of 7</div>
-        </button>
+    <div class="card" id="weekCard">
+      <div class="card-head">
+        <h2 class="card-title">This week’s dinners</h2>
+        <button class="btn btn-ghost btn-sm" id="weekCardBtn">Change</button>
       </div>
+      <div id="weekCardEl"></div>
     </div>
-
-    <div class="spacer"></div>
   </section>
 
   <!-- SHOPPING -->
   <section id="panel-shopping" class="panel">
     <div class="card">
-      <div class="card-title">Quick actions</div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="shopModeBtn">🛍️ Start shopping</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-green" id="shopDoneBtn">🛒 Shop done — start next week</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-secondary btn-sm" id="untickAllBtn">✓ Untick all</button>
-        <button class="btn btn-red btn-sm" id="clearAllShoppingBtn">Clear all</button>
-      </div>
       <div class="input-row">
-        <input type="text" id="customItemInput" placeholder="Add any item… (try “2 milk”)" />
-        <button class="btn btn-secondary" id="scanBtn" style="flex:0 0 auto;padding:10px 13px" title="Scan a barcode" aria-label="Scan a barcode">📷</button>
-        <button class="btn btn-green" id="addCustomItemBtn" style="flex:0 0 auto;padding:10px 16px">Add</button>
+        <input type="text" id="customItemInput" placeholder="Add an item, or “2 milk”" aria-label="Add an item" enterkeyhint="done" autocomplete="off" />
+        <button class="btn btn-secondary btn-icon" id="scanBtn" title="Scan a barcode" aria-label="Scan a barcode"><svg class="i" aria-hidden="true"><use href="#i-barcode"/></svg></button>
+        <button class="btn btn-green btn-icon" id="addCustomItemBtn" aria-label="Add to list"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       </div>
     </div>
 
     <div class="card" id="suggestCard" hidden>
-      <div class="card-title">💡 You usually buy</div>
-      <div class="card-sub" style="margin-bottom:10px">Based on what you’ve bought at your last few shops.</div>
+      <h2 class="card-title">You usually buy</h2>
       <div id="suggestList"></div>
     </div>
 
     <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div class="card-title" style="margin:0">Your list</div>
-        <div style="font-size:0.78rem;color:var(--text3);font-family:var(--mono)" id="shopCountLabel">0 items</div>
+      <div class="card-head">
+        <h2 class="card-title">Your list</h2>
+        <span class="count" id="shopCountLabel"></span>
       </div>
-      <div id="shoppingListEl"></div>
+      <button class="btn btn-primary btn-wide" id="shopModeBtn">Start shopping</button>
+      <div id="shoppingListEl" style="margin-top:8px"></div>
+      <div id="shopListActions">
+        <button class="btn btn-green btn-wide" id="shopDoneBtn" style="margin-top:12px">Shop done, start next week</button>
+        <div class="btn-row" style="justify-content:center;margin-top:6px">
+          <button class="btn btn-ghost btn-sm" id="untickAllBtn">Untick all</button>
+          <button class="btn btn-ghost btn-sm" id="clearAllShoppingBtn">Clear list</button>
+        </div>
+      </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title" style="margin:0">Usual items library</div>
-        <button class="btn btn-ghost btn-sm" id="usualEditBtn">✏️ Edit</button>
+        <h2 class="card-title">Usual items</h2>
+        <button class="btn btn-ghost btn-sm" id="usualEditBtn">Edit</button>
       </div>
-      <div class="card-sub">Tap any item to add it to your list. Tap it again for ×2. Groups open and close.</div>
-      <div class="edit-hint" id="usualEditHint" hidden>Tap a name to rename it, or × to remove it. Use ✎ and 🗑 on a group to rename or delete it.</div>
-      <div class="search-row">
-        <input type="search" id="usualSearch" placeholder="🔍 Search usual items…" autocomplete="off" enterkeyhint="search" aria-label="Search usual items" />
+      <div class="card-sub">Tap to add to your list. Tap again for ×2.</div>
+      <div class="edit-hint" id="usualEditHint" hidden>Tap a name to rename it, or the cross to remove it.</div>
+      <div class="search">
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="usualSearch" placeholder="Search usual items" autocomplete="off" enterkeyhint="search" aria-label="Search usual items" />
       </div>
       <div id="usualGroupsEl"></div>
     </div>
-
-    <div class="footer-note">Data stays on your device. No account needed.</div>
-    <div class="spacer"></div>
   </section>
 
   <!-- BREAKFAST -->
   <section id="panel-breakfast" class="panel">
     <div class="card">
-      <div class="card-title">Breakfast ideas</div>
-      <div class="card-sub">Tap to select or deselect — pick your breakfasts for the week.</div>
-      <div class="meal-counter">
-        <div class="meal-counter-track">
-          <div class="meal-counter-fill theme-orange" id="breakfastCounterFill" style="width:0%"></div>
-        </div>
-        <div class="meal-counter-label theme-orange" id="breakfastCounterLabel">0 / 7</div>
+      <div class="card-head">
+        <h2 class="card-title">This week</h2>
+        <button class="btn btn-ghost btn-sm" id="clearBreakfastsBtn">Clear</button>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clearBreakfastsBtn">Clear selections</button>
-      </div>
-      <div id="selectedBreakfastsEl" class="selected-strip" style="margin-bottom:14px">
-        <div class="empty-state"><div class="empty-icon">🍳</div>No breakfasts selected yet</div>
+      <div id="selectedBreakfastsEl"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Breakfast ideas</h2>
+        <button class="btn btn-ghost btn-sm" data-edit-meals="breakfast">Edit</button>
       </div>
       <div class="input-row">
-        <input type="text" id="customBreakfastInput" placeholder="Add a breakfast idea…" maxlength="80" />
-        <button class="btn btn-green" id="addBreakfastBtn" style="flex:0 0 auto;padding:10px 16px">Add</button>
+        <input type="text" id="customBreakfastInput" placeholder="Add a breakfast idea" aria-label="Add a breakfast idea" maxlength="80" enterkeyhint="done" />
+        <button class="btn btn-secondary btn-icon" id="addBreakfastBtn" aria-label="Add breakfast idea"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       </div>
       <div class="meal-tools">
         <label class="meal-cat">Add to <select id="breakfastCatSelect" aria-label="Category for new breakfast ideas"></select></label>
-        <button class="btn btn-ghost btn-sm" data-edit-meals="breakfast">✏️ Edit list</button>
       </div>
-      <div class="edit-hint" id="breakfastEditHint" hidden>Tap a name to rename it, or × to remove it. Tap a category name to rename it.</div>
+      <div class="edit-hint" id="breakfastEditHint" hidden>Tap a name to rename it, or the cross to remove it.</div>
       <div id="breakfastChoicesEl"></div>
     </div>
-    <div class="spacer"></div>
   </section>
 
   <!-- LUNCH -->
   <section id="panel-lunch" class="panel">
     <div class="card">
-      <div class="card-title">Lunch ideas</div>
-      <div class="card-sub">Tap to select or deselect — pick your lunches for the week.</div>
-      <div class="meal-counter">
-        <div class="meal-counter-track">
-          <div class="meal-counter-fill theme-teal" id="lunchCounterFill" style="width:0%"></div>
-        </div>
-        <div class="meal-counter-label theme-teal" id="lunchCounterLabel">0 / 7</div>
+      <div class="card-head">
+        <h2 class="card-title">This week</h2>
+        <button class="btn btn-ghost btn-sm" id="clearLunchesBtn">Clear</button>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clearLunchesBtn">Clear selections</button>
-      </div>
-      <div id="selectedLunchesEl" class="selected-strip" style="margin-bottom:14px">
-        <div class="empty-state"><div class="empty-icon">🥪</div>No lunches selected yet</div>
+      <div id="selectedLunchesEl"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Lunch ideas</h2>
+        <button class="btn btn-ghost btn-sm" data-edit-meals="lunch">Edit</button>
       </div>
       <div class="input-row">
-        <input type="text" id="customLunchInput" placeholder="Add a lunch idea…" maxlength="80" />
-        <button class="btn btn-green" id="addLunchBtn" style="flex:0 0 auto;padding:10px 16px">Add</button>
+        <input type="text" id="customLunchInput" placeholder="Add a lunch idea" aria-label="Add a lunch idea" maxlength="80" enterkeyhint="done" />
+        <button class="btn btn-secondary btn-icon" id="addLunchBtn" aria-label="Add lunch idea"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       </div>
       <div class="meal-tools">
         <label class="meal-cat">Add to <select id="lunchCatSelect" aria-label="Category for new lunch ideas"></select></label>
-        <button class="btn btn-ghost btn-sm" data-edit-meals="lunch">✏️ Edit list</button>
       </div>
-      <div class="edit-hint" id="lunchEditHint" hidden>Tap a name to rename it, or × to remove it. Tap a category name to rename it.</div>
+      <div class="edit-hint" id="lunchEditHint" hidden>Tap a name to rename it, or the cross to remove it.</div>
       <div id="lunchChoicesEl"></div>
     </div>
-    <div class="spacer"></div>
   </section>
 
   <!-- DINNER -->
   <section id="panel-dinner" class="panel">
     <div class="card">
-      <div class="card-title">This week's dinners</div>
-      <div class="meal-counter">
-        <div class="meal-counter-track">
-          <div class="meal-counter-fill theme-indigo" id="dinnerCounterFill" style="width:0%"></div>
-        </div>
-        <div class="meal-counter-label theme-indigo" id="dinnerCounterLabel">0 / 5</div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="autoPickBtn">🎲 Auto pick 7</button>
+      <div class="card-head">
+        <h2 class="card-title">This week</h2>
         <button class="btn btn-ghost btn-sm" id="clearDinnersBtn">Clear</button>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-secondary btn-sm" id="addWeekIngredientsBtn">🧺 Add this week's ingredients to the list</button>
-      </div>
-      <div id="selectedDinnersEl" class="selected-strip">
-        <div class="empty-state"><div class="empty-icon">🍽️</div>No dinners selected yet — pick up to 7 below</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Week plan</div>
-      <div class="week-grid" id="weekPlanEl"></div>
-      <div style="margin-top:10px">
-        <button class="btn btn-secondary btn-sm" id="fillWeekBtn">Auto-fill days with selections</button>
+      <div id="selectedDinnersEl"></div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-primary btn-wide" id="autoPickBtn"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg>Pick 7 for me</button>
+        <button class="btn btn-secondary btn-wide" id="addWeekIngredientsBtn"><svg class="i" aria-hidden="true"><use href="#i-basket"/></svg>Add ingredients to list</button>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title" style="margin:0">💾 Saved weeks</div>
-        <button class="btn btn-secondary btn-sm" id="saveWeekBtn">Save this week</button>
+        <h2 class="card-title">Week plan</h2>
+        <button class="btn btn-ghost btn-sm" id="fillWeekBtn">Fill it in</button>
       </div>
-      <div class="card-sub">Save a week of meals you liked — breakfasts, lunches, dinners and the plan — and bring it back in one tap.</div>
+      <div id="weekPlanEl"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Saved weeks</h2>
+        <button class="btn btn-ghost btn-sm" id="saveWeekBtn">Save this week</button>
+      </div>
       <div id="savedWeeksEl"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Dinner ideas</div>
-      <div class="card-sub">Tap to select or deselect. Up to 7 for the week. Tap 🧺 on a picked dinner to save its ingredients.</div>
+      <div class="card-head">
+        <h2 class="card-title">Dinner ideas</h2>
+        <button class="btn btn-ghost btn-sm" data-edit-meals="dinner">Edit</button>
+      </div>
       <div class="input-row">
-        <input type="text" id="customDinnerInput" placeholder="Add a dinner idea…" maxlength="80" />
-        <button class="btn btn-green" id="addDinnerBtn" style="flex:0 0 auto;padding:10px 16px">Add</button>
+        <input type="text" id="customDinnerInput" placeholder="Add a dinner idea" aria-label="Add a dinner idea" maxlength="80" enterkeyhint="done" />
+        <button class="btn btn-secondary btn-icon" id="addDinnerBtn" aria-label="Add dinner idea"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       </div>
       <div class="meal-tools">
         <label class="meal-cat">Add to <select id="dinnerCatSelect" aria-label="Category for new dinner ideas"></select></label>
-        <button class="btn btn-ghost btn-sm" data-edit-meals="dinner">✏️ Edit list</button>
       </div>
-      <div class="edit-hint" id="dinnerEditHint" hidden>Tap a name to rename it, or × to remove it. Tap a category name to rename it.</div>
+      <div class="edit-hint" id="dinnerEditHint" hidden>Tap a name to rename it, or the cross to remove it.</div>
       <div id="dinnerChoicesEl"></div>
     </div>
-    <div class="spacer"></div>
   </section>
 
   <!-- SETTINGS -->
   <section id="panel-settings" class="panel">
     <div class="card" id="syncCard">
-      <div class="card-title">☁️ Family sync</div>
+      <h2 class="card-title">Family sync</h2>
 
       <div id="syncSignedOut">
-        <div class="card-sub">Sign in to share one live shopping list and meal plan across your phones. Routines always stay on this phone.</div>
+        <div class="card-sub">Sign in to share one live shopping list and meal plan between your phones. Routines always stay on this phone.</div>
         <!-- iPhone only offers to save a password when it sees a form really submit. After a
              successful sign-in the form submits into this blank frame, so nothing is sent anywhere. -->
         <iframe name="syncPwFrame" id="syncPwFrame" src="about:blank" hidden tabindex="-1" title="Password saving helper"></iframe>
         <form class="sync-form" id="syncSignInForm" autocomplete="on" method="post" action="about:blank" target="syncPwFrame">
-          <input type="email" id="syncEmail" placeholder="Email" autocomplete="username" autocapitalize="off" required />
-          <input type="password" id="syncPassword" placeholder="Password" autocomplete="current-password" required />
+          <input type="email" id="syncEmail" placeholder="Email" aria-label="Email" autocomplete="username" autocapitalize="off" required />
+          <input type="password" id="syncPassword" placeholder="Password" aria-label="Password" autocomplete="current-password" required />
           <button type="submit" class="btn btn-primary" id="syncSignInBtn">Sign in</button>
         </form>
         <div class="sync-msg" id="syncSignedOutMsg"></div>
-        <button class="btn btn-ghost btn-sm" id="syncForgotBtn">Forgot password?</button>
+        <button class="btn btn-ghost btn-sm btn-wide" id="syncForgotBtn">Forgot password?</button>
       </div>
 
       <div id="syncSignedIn" hidden>
         <div class="sync-status-row"><span class="sync-dot" id="syncCardDot"></span><span id="syncCardStatus">Connecting…</span></div>
-        <div class="card-sub" style="margin-bottom:10px">
+        <div class="card-sub">
           Signed in as
-          <span class="sync-who"><b id="syncWho">••••••••</b><button type="button" class="sync-who-btn" id="syncWhoBtn" aria-label="Show email" aria-pressed="false">👁 Show</button></span>.
+          <span class="sync-who"><b id="syncWho">••••••••</b><button type="button" class="sync-who-btn" id="syncWhoBtn" aria-label="Show email" aria-pressed="false">Show</button></span><br>
           Your list, meals and usual items are shared. Routines stay on this phone.
         </div>
         <div class="sync-msg" id="syncSignedInMsg"></div>
@@ -1244,94 +722,75 @@
         <details class="sync-details">
           <summary>Change password</summary>
           <form class="sync-form" id="syncPasswordForm">
-            <input type="password" id="syncCurrentPw" placeholder="Current password" autocomplete="current-password" required />
-            <input type="password" id="syncNewPw" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required />
-            <input type="password" id="syncNewPw2" placeholder="New password again" autocomplete="new-password" minlength="8" required />
+            <input type="password" id="syncCurrentPw" placeholder="Current password" aria-label="Current password" autocomplete="current-password" required />
+            <input type="password" id="syncNewPw" placeholder="New password (8+ characters)" aria-label="New password" autocomplete="new-password" minlength="8" required />
+            <input type="password" id="syncNewPw2" placeholder="New password again" aria-label="New password again" autocomplete="new-password" minlength="8" required />
             <button type="submit" class="btn btn-secondary">Update password</button>
           </form>
         </details>
-        <button class="btn btn-secondary btn-sm" id="syncSignOutBtn">Sign out</button>
+        <button class="btn btn-secondary btn-wide" id="syncSignOutBtn">Sign out</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">📲 Share the app</div>
-      <div class="card-sub">Let someone scan this with their phone camera to get their own copy of the app. Your list and settings stay on your phone.</div>
+      <h2 class="card-title">Share the app</h2>
+      <div class="card-sub">Anyone can scan this to get their own copy. Your list and settings aren’t included.</div>
       <div class="qr-frame" id="appQrFrame"></div>
       <div class="sheet-warn" id="appShareWarn" hidden>
         You've opened the app as a file, so this code won't work on other phones. Open it from its web address instead.
       </div>
       <div class="btn-row">
-        <button class="btn btn-secondary" id="appCopyBtn" style="flex:1;justify-content:center">🔗 Copy link</button>
-        <button class="btn btn-secondary" id="appNativeBtn" style="flex:1;justify-content:center" hidden>Share…</button>
+        <button class="btn btn-secondary" id="appCopyBtn" style="flex:1"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>
+        <button class="btn btn-secondary" id="appNativeBtn" style="flex:1" hidden><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
       </div>
-      <div style="font-size:0.78rem;color:var(--text3);text-align:center">To share your shopping list instead, use the button on the Shop tab.</div>
+      <p class="note">To put it on an iPhone Home Screen, open it in Safari, tap Share, then Add to Home Screen.</p>
     </div>
 
     <div class="card">
-      <div class="card-title">Overview</div>
-      <div class="stat-row">
-        <div class="stat-chip accent"><div class="sv" id="statShopItems">0</div><div class="sl">List</div></div>
-        <div class="stat-chip orange"><div class="sv" id="statBreakfastSelected">0</div><div class="sl">Breakfast</div></div>
-        <div class="stat-chip teal"><div class="sv" id="statLunchSelected">0</div><div class="sl">Lunch</div></div>
-        <div class="stat-chip indigo"><div class="sv" id="statDinnersSelected">0</div><div class="sl">Dinner</div></div>
-      </div>
+      <h2 class="card-title">Start again</h2>
+      <div class="card-sub">Puts your lists, meals and routines back to how they came. This can’t be undone.</div>
+      <button class="btn btn-red btn-wide" id="resetAllBtn">Reset everything</button>
     </div>
-
-    <div class="card">
-      <div class="card-title">Danger zone</div>
-      <div class="btn-row">
-        <button class="btn btn-red" id="resetAllBtn">⚠️ Reset everything to defaults</button>
-      </div>
-      <div style="font-size:0.78rem;color:var(--text3);margin-top:6px">This cannot be undone and will clear all your customisations.</div>
-    </div>
-
-    <div class="footer-note">
-      Tip for iPhone: open in Safari → tap Share → Add to Home Screen<br>
-      Your data lives in your browser's local storage on this device only.
-    </div>
-    <div class="spacer"></div>
   </section>
 
-</div>
+</main>
 
-<nav class="nav">
+<nav class="nav" aria-label="Main">
   <button class="nav-btn active" data-panel="home">
-    <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+    <span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nav-label">Home</span>
     <span class="nav-badge" id="navHomeBadge"></span>
   </button>
   <button class="nav-btn" data-panel="shopping">
-    <span class="nav-icon">🛒</span><span class="nav-label">Shop</span>
+    <span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-basket"/></svg></span><span class="nav-label">Shop</span>
     <span class="nav-badge" id="navShopBadge"></span>
   </button>
   <button class="nav-btn" data-panel="breakfast">
-    <span class="nav-icon">🍳</span><span class="nav-label">Breakfast</span>
-    <span class="nav-badge" id="navBreakfastBadge"></span>
+    <span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-egg"/></svg></span><span class="nav-label">Breakfast</span>
   </button>
   <button class="nav-btn" data-panel="lunch">
-    <span class="nav-icon">🥪</span><span class="nav-label">Lunch</span>
-    <span class="nav-badge" id="navLunchBadge"></span>
+    <span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-sandwich"/></svg></span><span class="nav-label">Lunch</span>
   </button>
   <button class="nav-btn" data-panel="dinner">
-    <span class="nav-icon">🍴</span><span class="nav-label">Dinner</span>
-    <span class="nav-badge" id="navDinnerBadge"></span>
+    <span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-cutlery"/></svg></span><span class="nav-label">Dinner</span>
   </button>
   <button class="nav-btn" data-panel="settings">
-    <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+    <span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="nav-label">Settings</span>
   </button>
 </nav>
 
 <!-- SHOPPING MODE -->
 <div class="shop-mode" id="shopMode" hidden role="dialog" aria-modal="true" aria-labelledby="shopModeTitle">
-  <div class="shop-mode-head">
-    <div>
-      <div class="shop-mode-title" id="shopModeTitle">🛍️ Shopping</div>
-      <div class="shop-mode-progress" id="shopModeProgress"></div>
+  <div class="shop-mode-top">
+    <div class="shop-mode-head">
+      <div>
+        <div class="shop-mode-title" id="shopModeTitle">Shopping</div>
+        <div class="shop-mode-progress" id="shopModeProgress"></div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="shopModeExit">Close</button>
     </div>
-    <button class="btn btn-secondary btn-sm" id="shopModeExit">Close</button>
+    <div class="shop-mode-bar"><div class="shop-mode-bar-fill" id="shopModeBarFill"></div></div>
   </div>
-  <div class="shop-mode-bar"><div class="shop-mode-bar-fill" id="shopModeBarFill"></div></div>
-  <div class="shop-mode-awake" id="shopModeAwake" hidden>☀️ Screen stays on while you shop</div>
+  <div class="shop-mode-awake" id="shopModeAwake" hidden>Your screen will stay on while you shop.</div>
   <div id="shopModeList"></div>
 </div>
 
@@ -1339,16 +798,16 @@
 <div class="sheet-backdrop" id="scanSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
     <div class="sheet-handle"></div>
-    <div class="card-title" id="scanTitle">📷 Scan a barcode</div>
+    <h2 class="card-title" id="scanTitle">Scan a barcode</h2>
     <div class="scan-view" id="scanView">
       <video id="scanVideo" playsinline muted autoplay></video>
       <div class="scan-guide"></div>
     </div>
-    <div class="scan-status" id="scanStatus"></div>
+    <div class="scan-status" id="scanStatus" role="status"></div>
     <div id="scanResult" hidden>
       <label class="ingr-label" for="scanName" id="scanResultLabel"></label>
       <input type="text" id="scanName" maxlength="120" autocomplete="off" />
-      <div class="btn-row" style="margin-top:10px">
+      <div class="btn-row">
         <button class="btn btn-green" id="scanAddBtn">Add to list</button>
         <button class="btn btn-secondary" id="scanAgainBtn">Scan another</button>
       </div>
@@ -1361,7 +820,7 @@
 <div class="sheet-backdrop" id="shopDoneSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shopDoneTitle">
     <div class="sheet-handle"></div>
-    <div class="card-title" id="shopDoneTitle">🛒 Shop done — start next week</div>
+    <h2 class="card-title" id="shopDoneTitle">Shop done</h2>
     <div class="done-hero" id="shopDoneHero"></div>
     <div class="done-options">
       <label class="done-option is-fixed">
@@ -1374,15 +833,28 @@
       </label>
       <label class="done-option" id="shopDoneMealsRow">
         <input type="checkbox" id="shopDoneClearMeals" />
-        <span><b>Clear this week's meals</b><small>Breakfast, lunch and dinner picks and the week plan. Your meal ideas and ingredients are kept.</small></span>
+        <span><b>Clear this week's meals</b><small>Your picks and the week plan. Meal ideas and ingredients are kept.</small></span>
       </label>
     </div>
-    <button class="btn btn-green sheet-wide" id="shopDoneConfirm">Start next week</button>
+    <button class="btn btn-green btn-wide" id="shopDoneConfirm">Start next week</button>
     <button class="btn btn-ghost sheet-close" data-close-sheet>Cancel</button>
   </div>
 </div>
 
-<div class="toast" id="toast"><span class="toast-msg"></span><button class="toast-action" hidden></button></div>
+<!-- QUESTIONS (rename, name something new, are you sure) -->
+<div class="sheet-backdrop ask" id="askSheet" hidden>
+  <form class="sheet" id="askForm" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <h2 class="card-title" id="askTitle"></h2>
+    <div class="card-sub" id="askBody"></div>
+    <input type="text" id="askInput" autocomplete="off" enterkeyhint="done" aria-labelledby="askTitle" />
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" data-close-sheet>Cancel</button>
+      <button type="submit" class="btn btn-primary" id="askOk"></button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"><span class="toast-msg"></span><button class="toast-action" hidden></button></div>
 
 <script>
 /* QR Code Generator for JavaScript v1.4.4 — Copyright (c) 2009 Kazuhiko Arase — MIT licence
@@ -1669,16 +1141,94 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
+  // An icon from the sprite at the top of the page
+  const ico = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+  /* ── QUESTIONS ──
+     In-app versions of prompt() and confirm(). askText gives the typed text ('' if cancelled);
+     askYes gives true or false. The other phone can change things while a question is open,
+     so callers look the data up again after the answer. */
+  let answerAsk = null;
+  function ask(opts) {
+    if (answerAsk) answerAsk(null);
+    const input = document.getElementById('askInput');
+    const ok = document.getElementById('askOk');
+    document.getElementById('askTitle').textContent = opts.title;
+    document.getElementById('askBody').textContent = opts.body || '';
+    document.getElementById('askBody').hidden = !opts.body;
+    input.hidden = !opts.text;
+    input.value = opts.value || '';
+    input.placeholder = opts.placeholder || '';
+    input.maxLength = opts.max || 120;
+    ok.textContent = opts.ok;
+    openSheet('askSheet');
+    if (opts.text) { input.focus(); input.select(); } else ok.focus();
+    return new Promise(resolve => {
+      answerAsk = answer => { answerAsk = null; closeSheet('askSheet'); resolve(answer); };
+    });
+  }
+  const askText = opts => ask({ ok: 'Save', ...opts, text: true }).then(a => (a || '').trim().slice(0, opts.max || 120));
+  const askYes = opts => ask(opts).then(a => a !== null);
+  document.getElementById('askForm').onsubmit = e => {
+    e.preventDefault();
+    if (answerAsk) answerAsk(document.getElementById('askInput').value);
+  };
+
   function escHtml(t) {
     const d = document.createElement('div');
     d.textContent = t;
     return d.innerHTML;
   }
 
+  let currentPanel = 'home';
   function showPanel(name) {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.panel === name));
+    currentPanel = name;
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.panel === name);
+      if (b.dataset.panel === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    renderBand();
     window.scrollTo(0, 0);
+  }
+
+  /* ── HEADER: each tab has its own colour; on Home the plate is the sun ── */
+  function homeSky(hour) {
+    if (hour >= 4 && hour < 12) return { hue: 'peach', sun: 'rise', icon: 'sunrise', hello: 'Good morning' };
+    if (hour >= 12 && hour < 17) return { hue: 'coral', sun: 'high', icon: 'sun', hello: 'Good afternoon' };
+    return { hue: 'plum', sun: 'set', icon: 'moon', hello: 'Good evening' };
+  }
+  function renderBand() {
+    const toGet = state.shoppingList.filter(x => !x.checked).length;
+    const listed = state.shoppingList.length;
+    const steps = [...(state.routine.morning || []), ...(state.routine.evening || [])];
+    const stepsLeft = steps.filter(x => !x.done).length;
+    const share = (n, of) => of ? n / of : 0;
+    const picked = (list, max) => ({ sub: list.length ? `${list.length} of ${max} picked` : 'Nothing picked yet', done: share(list.length, max) });
+    const bands = {
+      home: () => {
+        const sky = homeSky(new Date().getHours());
+        const parts = [];
+        if (stepsLeft) parts.push(plural(stepsLeft, 'step') + ' left');
+        if (toGet) parts.push(toGet + ' to buy');
+        return { ...sky, title: sky.hello + (myName() ? ',\n' + myName() : ''), sub: parts.join(', ') || 'All done for today', done: share(steps.length - stepsLeft, steps.length) };
+      },
+      shopping: () => ({ hue: 'coral', icon: 'basket', title: 'Shopping list',
+        sub: toGet ? `${toGet} to get` : listed ? 'Everything’s ticked off' : 'Nothing on the list', done: share(listed - toGet, listed) }),
+      breakfast: () => ({ hue: 'peach', icon: 'egg', title: 'Breakfasts', ...picked(state.selectedBreakfasts, 7) }),
+      lunch: () => ({ hue: 'plum', icon: 'sandwich', title: 'Lunches', ...picked(state.selectedLunches, 7) }),
+      dinner: () => ({ hue: 'indigo', icon: 'cutlery', title: 'Dinners', ...picked(state.selectedDinners, DINNER_MAX) }),
+      settings: () => ({ hue: 'ink', icon: 'sliders', title: 'Settings', sub: cloudUser ? 'Sharing with your family' : 'Only on this phone', done: 0 })
+    };
+    const b = bands[currentPanel]();
+    document.body.dataset.hue = b.hue;
+    if (b.sun) document.body.dataset.sun = b.sun; else delete document.body.dataset.sun;
+    document.getElementById('headerDate').hidden = currentPanel !== 'home';
+    document.getElementById('bandTitle').textContent = b.title;
+    document.getElementById('headerSub').textContent = b.sub;
+    document.getElementById('plate').innerHTML = ico(b.icon);
+    document.getElementById('bandBarFill').style.width = Math.min(100, b.done * 100) + '%';
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--tab').trim();
   }
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.onclick = () => showPanel(btn.dataset.panel);
@@ -1738,42 +1288,62 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }});
   }
 
+  // Make a tappable row behave as a tickbox for keyboards and screen readers
+  function asTickbox(row, on, name) {
+    row.tabIndex = 0;
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('aria-checked', String(!!on));
+    row.setAttribute('aria-label', name);
+    row.onkeydown = e => {
+      if (e.target === row && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); row.click(); }
+    };
+  }
+
   function renderShoppingList() {
     const el = document.getElementById('shoppingListEl');
     const unchecked = state.shoppingList.filter(x => !x.checked);
     const checked = state.shoppingList.filter(x => x.checked);
     const sorted = [...unchecked, ...checked];
 
-    document.getElementById('shopCountLabel').textContent =
-      `${state.shoppingList.length} item${state.shoppingList.length === 1 ? '' : 's'}`;
+    document.getElementById('shopCountLabel').textContent = sorted.length ? plural(sorted.length, 'item') : '';
+    document.getElementById('shopListActions').hidden = !sorted.length;
+    document.getElementById('shopModeBtn').hidden = !unchecked.length;
 
     refreshUsualPills();
     renderShopMode();
     renderSuggestions();
 
     if (sorted.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-icon">🛒</div>Nothing on the list yet</div>';
+      el.innerHTML = `<div class="empty-state">${ico('basket')}Your list is empty. Add something above, or tap your usual items below.</div>`;
       return;
     }
 
     el.innerHTML = '';
     sorted.forEach(item => {
+      if (item === checked[0]) {
+        const heading = document.createElement('div');
+        heading.className = 'list-divider';
+        heading.textContent = `In the trolley (${checked.length})`;
+        el.appendChild(heading);
+      }
       const div = document.createElement('div');
       div.className = 'shop-item' + (item.checked ? ' ticked' : '');
+      if (qtyOf(item) > 1 && item.name.length > 18) div.classList.add('long');
+      asTickbox(div, item.checked, item.name);
       const showBy = cloudUser && item.by && item.by !== myName();
       div.innerHTML = `
-        <div class="shop-check"><span class="shop-check-tick">✓</span></div>
+        <div class="shop-check">${ico('check')}</div>
         <div class="shop-item-main">
           <div class="shop-item-name">${escHtml(item.name)}</div>
           ${showBy ? `<div class="shop-item-by">added by ${escHtml(item.by)}</div>` : ''}
         </div>
         ${qtyOf(item) > 1 ? `
           <div class="qty" aria-label="Quantity">
-            <button class="qty-btn" data-step="-1" aria-label="One fewer">−</button>
+            <button class="qty-btn" data-step="-1" aria-label="One fewer">${ico('minus')}</button>
             <span class="qty-num">×${qtyOf(item)}</span>
-            <button class="qty-btn" data-step="1" aria-label="One more">+</button>
+            <button class="qty-btn" data-step="1" aria-label="One more">${ico('plus')}</button>
           </div>` : ''}
-        <button class="shop-item-del" title="Remove" aria-label="Remove ${escHtml(item.name)}">×</button>
+        <button class="shop-item-del icon-btn" title="Remove" aria-label="Remove ${escHtml(item.name)}">${ico('x')}</button>
       `;
       div.querySelectorAll('.qty-btn').forEach(btn => {
         btn.onclick = e => {
@@ -2041,14 +1611,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     list.forEach(sug => {
       const row = document.createElement('div');
       row.className = 'suggest-row';
-      const when = sug.since >= sug.every ? 'due now' : `due in ${sug.every - sug.since} day${sug.every - sug.since === 1 ? '' : 's'}`;
+      const when = sug.since >= sug.every ? 'Due now' : `Due in ${plural(sug.every - sug.since, 'day')}`;
       row.innerHTML = `
         <div class="suggest-main">
           <div class="suggest-name">${escHtml(sug.name)}</div>
-          <div class="suggest-why">Usually every ${sug.every} day${sug.every === 1 ? '' : 's'} · last bought ${sug.since} day${sug.since === 1 ? '' : 's'} ago · ${when}</div>
+          <div class="suggest-why">Every ${plural(sug.every, 'day')}, last bought ${plural(sug.since, 'day')} ago. ${when}.</div>
         </div>
-        <button class="btn btn-green btn-sm suggest-add">＋ Add</button>
-        <button class="suggest-hide" title="Not now" aria-label="Hide ${escHtml(sug.name)} for now">×</button>`;
+        <button class="btn btn-green btn-sm suggest-add">Add</button>
+        <button class="suggest-hide icon-btn" title="Not now" aria-label="Hide ${escHtml(sug.name)} for now">${ico('x')}</button>`;
       row.querySelector('.suggest-add').onclick = () => addItem(sug.name);
       row.querySelector('.suggest-hide').onclick = () => dismissSuggestion(sug.key);
       el.appendChild(row);
@@ -2079,14 +1649,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const got = state.shoppingList.filter(x => x.checked);
     const total = state.shoppingList.length;
     document.getElementById('shopModeProgress').textContent = total
-      ? (toGet.length ? `${toGet.length} left · ${got.length} in the trolley` : 'Everything’s in the trolley')
+      ? (toGet.length ? `${toGet.length} left, ${got.length} in the trolley` : 'Everything’s in the trolley')
       : 'Your list is empty';
     document.getElementById('shopModeBarFill').style.width = total ? (got.length / total * 100) + '%' : '0';
     list.innerHTML = '';
     const row = item => {
       const b = document.createElement('button');
       b.className = 'sm-item' + (item.checked ? ' ticked' : '');
-      b.innerHTML = `<span class="shop-check"><span class="shop-check-tick">✓</span></span>
+      b.innerHTML = `<span class="shop-check">${ico('check')}</span>
         <span class="sm-name">${escHtml(item.name)}</span>
         ${qtyOf(item) > 1 ? `<span class="sm-qty">×${qtyOf(item)}</span>` : ''}`;
       b.onclick = () => {
@@ -2100,7 +1670,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (total && !toGet.length) {
       const done = document.createElement('div');
       done.className = 'sm-finished';
-      done.innerHTML = `🎉 That's everything!<button class="btn btn-green">🛒 Shop done — start next week</button>`;
+      done.innerHTML = `That’s everything!<button class="btn btn-green">Shop done, start next week</button>`;
       done.querySelector('button').onclick = () => { closeShopMode(); document.getElementById('shopDoneBtn').click(); };
       list.appendChild(done);
     }
@@ -2140,7 +1710,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const hasMeals = state.selectedBreakfasts.length + state.selectedLunches.length + state.selectedDinners.length > 0
       || Object.values(state.weekPlan).some(Boolean);
     document.getElementById('shopDoneHero').textContent = bought
-      ? `🎉 Nice one — ${plural(bought, 'item')} bought this week.`
+      ? `Nice one. ${plural(bought, 'item')} bought this week.`
       : 'Nothing is ticked yet. Tick items as they go in the trolley, or carry on to clear the list.';
     document.getElementById('shopDoneBought').textContent = `Clear ${plural(bought, 'bought item')}`;
     document.getElementById('shopDoneLeft').textContent = `Also clear ${plural(left, 'item')} you didn't get`;
@@ -2172,7 +1742,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     closeSheet('shopDoneSheet');
     save(); renderAll();
-    const msg = carried ? `Ready for next week · ${plural(carried, 'item')} carried over` : 'Ready for next week — fresh list';
+    const msg = carried ? `Ready for next week. ${plural(carried, 'item')} carried over` : 'Ready for next week with a fresh list';
     toast(msg, { label: 'Undo', run: () => {
       Object.assign(state, before);
       save(); renderAll();
@@ -2202,35 +1772,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   document.getElementById('usualEditBtn').onclick = () => {
     editingUsual = !editingUsual;
-    document.getElementById('usualEditBtn').textContent = editingUsual ? '✓ Done' : '✏️ Edit';
+    document.getElementById('usualEditBtn').textContent = editingUsual ? 'Done' : 'Edit';
     document.getElementById('usualEditHint').hidden = !editingUsual;
     renderUsualGroups();
   };
 
-  function renameUsualItem(group, item) {
-    const to = (prompt('Rename this item', item) || '').trim().slice(0, 120);
-    if (!to || to === item) return;
+  const groupNamed = name => state.usualGroups.find(g => g.name === name);
+  async function renameUsualItem(groupName, item) {
+    const to = await askText({ title: 'Rename item', value: item });
+    const group = groupNamed(groupName);
+    if (!to || to === item || !group) return;
     if (group.items.some(x => x !== item && x.toLowerCase() === to.toLowerCase())) { toast('That item is already in this group'); return; }
     changeWithUndo(['usualGroups'], `Renamed to “${to}”`, () => {
       group.items = group.items.map(x => x === item ? to : x);
     });
   }
-  function renameGroup(gi) {
-    const group = state.usualGroups[gi];
-    const to = (prompt('Rename this group', group.name) || '').trim().slice(0, 40);
-    if (!to || to === group.name) return;
-    changeWithUndo(['usualGroups'], `Group renamed to “${to}”`, () => { state.usualGroups[gi].name = to; });
+  async function renameGroup(name) {
+    const to = await askText({ title: 'Rename group', value: name, max: 40 });
+    const group = groupNamed(name);
+    if (!to || to === name || !group) return;
+    if (state.usualGroups.some(g => g !== group && g.name.toLowerCase() === to.toLowerCase())) { toast('There’s already a group with that name'); return; }
+    changeWithUndo(['usualGroups'], `Group renamed to “${to}”`, () => { group.name = to; });
   }
-  function deleteGroup(gi) {
-    const group = state.usualGroups[gi];
-    if (group.items.length && !confirm(`Delete “${group.name}” and its ${group.items.length} item${group.items.length === 1 ? '' : 's'}?`)) return;
-    changeWithUndo(['usualGroups'], `Deleted “${group.name}”`, () => {
-      state.usualGroups.splice(gi, 1);
+  async function deleteGroup(name) {
+    const count = groupNamed(name).items.length;
+    if (count && !await askYes({ title: `Delete “${name}”?`, body: `Its ${plural(count, 'item')} will go too.`, ok: 'Delete' })) return;
+    if (!groupNamed(name)) return;
+    changeWithUndo(['usualGroups'], `Deleted “${name}”`, () => {
+      state.usualGroups = state.usualGroups.filter(g => g.name !== name);
       openGroups = new Set();
     });
   }
-  function addGroup() {
-    const name = (prompt('Name the new group, e.g. “Baby & toddler”') || '').trim().slice(0, 40);
+  async function addGroup() {
+    const name = await askText({ title: 'New group', placeholder: 'e.g. Baby & toddler', max: 40, ok: 'Add' });
     if (!name) return;
     if (state.usualGroups.some(g => g.name.toLowerCase() === name.toLowerCase())) { toast('There’s already a group with that name'); return; }
     changeWithUndo(['usualGroups'], `Added group “${name}”`, () => {
@@ -2263,33 +1837,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             <span class="group-name">${escHtml(group.name)}</span>
           </div>
           ${editingUsual ? `<span class="group-tools">
-            <button class="group-rename" title="Rename group" aria-label="Rename ${escHtml(group.name)}">✎</button>
-            <button class="group-del" title="Delete group" aria-label="Delete ${escHtml(group.name)}">🗑</button>
+            <button class="group-rename" title="Rename group" aria-label="Rename ${escHtml(group.name)}">${ico('pencil')}</button>
+            <button class="group-del" title="Delete group" aria-label="Delete ${escHtml(group.name)}">${ico('bin')}</button>
           </span>` : ''}
-          <span class="group-chevron">▾</span>
+          <span class="group-chevron">${ico('chevron')}</span>
         </div>
         <div class="group-body">
           <div class="pill-cloud" id="pillcloud-${gi}"></div>
           <div class="group-add-row">
-            <input type="text" placeholder="Add item to this group…" id="groupadd-${gi}" />
-            <button class="btn btn-secondary btn-sm" id="groupaddbtn-${gi}">Add</button>
+            <input type="text" placeholder="Add to this group" aria-label="Add an item to ${escHtml(group.name)}" id="groupadd-${gi}" />
+            <button class="btn btn-secondary btn-icon" id="groupaddbtn-${gi}" aria-label="Add">${ico('plus')}</button>
           </div>
         </div>
       `;
       if (editingUsual) {
-        block.querySelector('.group-rename').onclick = e => { e.stopPropagation(); renameGroup(gi); };
-        block.querySelector('.group-del').onclick = e => { e.stopPropagation(); deleteGroup(gi); };
+        block.querySelector('.group-rename').onclick = e => { e.stopPropagation(); renameGroup(group.name); };
+        block.querySelector('.group-del').onclick = e => { e.stopPropagation(); deleteGroup(group.name); };
       }
       block.querySelector('.group-header').onclick = () => {
         if (searching) return;
         const open = block.classList.toggle('open');
         if (open) openGroups.add(gi); else openGroups.delete(gi);
+        header.setAttribute('aria-expanded', String(open));
       };
+      const header = block.querySelector('.group-header');
+      header.tabIndex = 0;
+      header.setAttribute('role', 'button');
+      header.setAttribute('aria-expanded', String(block.classList.contains('open')));
+      header.onkeydown = e => { if (e.target === header && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); header.click(); } };
 
       const cloud = block.querySelector(`#pillcloud-${gi}`);
       items.forEach(item => {
         if (editingUsual) {
-          cloud.appendChild(editPill('pill', item, () => renameUsualItem(group, item),
+          cloud.appendChild(editPill('pill', item, () => renameUsualItem(group.name, item),
             () => changeWithUndo(['usualGroups'], `Removed: ${item}`, () => { group.items = group.items.filter(x => x !== item); })));
           return;
         }
@@ -2320,7 +1900,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (editingUsual && !searching) {
       const b = document.createElement('button');
       b.className = 'btn btn-secondary btn-sm new-group-btn';
-      b.textContent = '＋ New group';
+      b.innerHTML = ico('plus') + 'New group';
       b.onclick = addGroup;
       el.appendChild(b);
     }
@@ -2329,7 +1909,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.innerHTML = `<div class="empty-state">No usual items match “${escHtml(typed)}”</div>`;
       const b = document.createElement('button');
       b.className = 'btn btn-green btn-sm';
-      b.style.margin = '0 auto';
+      b.classList.add('btn-wide');
       b.textContent = `Add “${typed}” to the list`;
       b.onclick = () => { addItem(typed); };
       el.appendChild(b);
@@ -2342,9 +1922,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   function allMealsFor(type) {
-    const lib = state[type + 's'];
-    const customKey = 'custom' + type[0].toUpperCase() + type.slice(1) + 's';
-    const custom = state[customKey];
+    const lib = state[MEAL_OPTS[type].libraryKey];
+    const custom = state[MEAL_OPTS[type].customKey];
     return [...custom, ...Object.values(lib).flat()];
   }
 
@@ -2361,8 +1940,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const lbl = document.createElement('div');
       lbl.className = 'meal-category-label';
       if (editing && cat) {
-        lbl.innerHTML = `<span class="cat-edit"><button class="cat-rename" title="Rename category">${escHtml(label)} ✎</button>
-          <button class="cat-del" title="Delete category" aria-label="Delete ${escHtml(label)}">🗑</button></span>`;
+        lbl.innerHTML = `<span class="cat-edit"><button class="cat-rename" title="Rename category">${escHtml(label)}${ico('pencil')}</button>
+          <button class="cat-del" title="Delete category" aria-label="Delete ${escHtml(label)}">${ico('bin')}</button></span>`;
         lbl.querySelector('.cat-rename').onclick = () => renameCategory(opts, cat);
         lbl.querySelector('.cat-del').onclick = () => deleteCategory(opts, cat);
       } else {
@@ -2375,7 +1954,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? editPill('meal-pill', meal, () => renameMeal(opts, meal),
             () => changeWithUndo(mealKeys(opts), `Removed: ${meal}`, () => removeMeal(opts, meal)))
         : makeMealPill(meal, selectedSet, atMax, opts)));
-      if (!items.length) grid.innerHTML = '<span class="edit-hint" style="margin:0">Empty</span>';
+      if (!items.length) grid.innerHTML = '<span class="count">Empty</span>';
       el.appendChild(grid);
     };
 
@@ -2389,7 +1968,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     let cls = 'meal-pill';
     if (isSelected) {
       cls += ' selected';
-      if (opts.theme) cls += ' theme-' + opts.theme;
     } else if (atMax) {
       cls += ' maxed';
     }
@@ -2420,31 +1998,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function renderSelectedMeals(opts) {
     const el = document.getElementById(opts.stripId);
-    const fill = document.getElementById(opts.fillId);
-    const lbl = document.getElementById(opts.labelId);
     const n = state[opts.selectedKey].length;
-    const max = opts.max || 7;
-
-    fill.style.width = Math.min(100, (n / max * 100)) + '%';
-    lbl.textContent = `${n} / ${max}`;
+    document.getElementById(opts.clearBtnId).hidden = !n;
 
     if (n === 0) {
-      el.innerHTML = `<div class="empty-state"><div class="empty-icon">${opts.emptyIcon}</div>${opts.emptyMsg}</div>`;
+      el.innerHTML = `<div class="empty-state">${ico(opts.icon)}${opts.emptyMsg}</div>`;
       return;
     }
 
     el.innerHTML = '';
-    state[opts.selectedKey].forEach((d, i) => {
+    state[opts.selectedKey].forEach(d => {
       const row = document.createElement('div');
       row.className = 'selected-meal-row';
-      const numCls = 'selected-meal-num' + (opts.theme ? ' theme-' + opts.theme : '');
       const ingr = opts.ingredients ? (state.ingredients[d] || []) : null;
       row.innerHTML = `
-        <div class="${numCls}">${String(i+1).padStart(2,'0')}</div>
         <div class="selected-meal-name">${escHtml(d)}</div>
         ${ingr ? `<button class="ingr-btn${openIngredients.has(d) ? ' open' : ''}" aria-expanded="${openIngredients.has(d)}"
-                   title="Ingredients and recipe">🧺${ingr.length ? `<span>${ingr.length}</span>` : ''}${state.recipes[d] ? '📖' : ''}</button>` : ''}
-        <button class="selected-meal-del" title="Remove">×</button>
+                   aria-label="Ingredients and recipe for ${escHtml(d)}">${ico('basket')}${ingr.length || ''}${state.recipes[d] ? ico('book') : ''}</button>` : ''}
+        <button class="selected-meal-del icon-btn" title="Remove" aria-label="Remove ${escHtml(d)}">${ico('x')}</button>
       `;
       if (ingr) {
         row.querySelector('.ingr-btn').onclick = () => {
@@ -2474,15 +2045,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const panel = document.createElement('div');
     panel.className = 'ingr-panel';
     panel.innerHTML = `
-      <label class="ingr-label" for="ingr-${uid()}">Ingredients for ${escHtml(meal)} — one per line</label>
+      <label class="ingr-label" for="ingr-${uid()}">Ingredients, one per line</label>
       <textarea class="ingr-text" rows="4" placeholder="e.g.\nBeef mince 500g\nFresh egg lasagne sheets\nPassata 500g"></textarea>
       <label class="ingr-label recipe-label">Recipe link (optional)
         <input type="url" class="recipe-url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://www.bbcgoodfood.com/recipes/…" />
       </label>
       <div class="btn-row">
         <button class="btn btn-secondary btn-sm ingr-save">Save</button>
-        <button class="btn btn-green btn-sm ingr-add" ${list.length ? '' : 'disabled'}>🛒 Add to list</button>
-        ${state.recipes[meal] ? '<button class="btn btn-secondary btn-sm ingr-recipe">📖 Recipe</button>' : ''}
+        <button class="btn btn-green btn-sm ingr-add" ${list.length ? '' : 'disabled'}>Add to list</button>
+        ${state.recipes[meal] ? '<button class="btn btn-secondary btn-sm ingr-recipe">Open recipe</button>' : ''}
       </div>`;
     const ta = panel.querySelector('.ingr-text');
     ta.id = panel.querySelector('.ingr-label').htmlFor;
@@ -2514,7 +2085,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function addIngredientsFor(meals) {
     const before = clone(state.shoppingList);
     const names = [...new Set(meals.flatMap(m => state.ingredients[m] || []))];
-    if (!names.length) { toast('No ingredients saved yet — tap 🧺 on a dinner to add some'); return; }
+    if (!names.length) { toast('No ingredients saved yet. Tap the basket on a dinner to add some'); return; }
     const had = new Set(state.shoppingList.filter(x => !x.checked).map(x => x.name.toLowerCase()));
     names.forEach(n => addItem(n, 1, { ensure: true, quiet: true }));
     const added = names.filter(n => !had.has(n.toLowerCase())).length;
@@ -2534,7 +2105,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function orderHome() {
     const panel = document.getElementById('panel-home');
-    const anchor = panel.querySelector('.tile-grid').closest('.card');
+    const anchor = document.getElementById('weekCard');
     homeOrderFor(new Date().getHours()).forEach(id => panel.insertBefore(document.getElementById(id), anchor));
   }
 
@@ -2549,14 +2120,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (w.selectedLunches.length) parts.push(`${w.selectedLunches.length} lunch${w.selectedLunches.length === 1 ? '' : 'es'}`);
     const planned = Object.values(w.weekPlan).filter(Boolean).length;
     if (planned) parts.push(`${planned} day${planned === 1 ? '' : 's'} planned`);
-    return parts.join(' · ') || 'Empty';
+    return parts.join(', ') || 'Empty';
   }
 
   function renderSavedWeeks() {
     const el = document.getElementById('savedWeeksEl');
     el.innerHTML = '';
     if (!state.savedWeeks.length) {
-      el.innerHTML = '<div class="empty-state" style="padding:14px">No saved weeks yet</div>';
+      el.innerHTML = '<div class="count">Save a week you liked and bring it back in one tap.</div>';
       return;
     }
     state.savedWeeks.forEach((w, i) => {
@@ -2568,7 +2139,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           <div class="suggest-why">${escHtml(weekSummary(w))}</div>
         </div>
         <button class="btn btn-secondary btn-sm week-load">Load</button>
-        <button class="suggest-hide week-del" title="Delete" aria-label="Delete ${escHtml(w.name)}">×</button>`;
+        <button class="suggest-hide week-del icon-btn" title="Delete" aria-label="Delete ${escHtml(w.name)}">${ico('x')}</button>`;
       row.querySelector('.week-load').onclick = () =>
         changeWithUndo(WEEK_KEYS, `Loaded “${w.name}”`, () => { WEEK_KEYS.forEach(k => { state[k] = clone(w[k]); }); });
       row.querySelector('.week-del').onclick = () =>
@@ -2577,16 +2148,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
-  document.getElementById('saveWeekBtn').onclick = () => {
+  document.getElementById('saveWeekBtn').onclick = async () => {
     const week = Object.fromEntries(WEEK_KEYS.map(k => [k, clone(state[k])]));
     if (weekSummary(week) === 'Empty') { toast('Pick some meals first, then save the week'); return; }
     const suggested = 'Week of ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    const name = (prompt('Name this week, e.g. “Easy week” or “Payday week”', suggested) || '').trim().slice(0, 40);
+    const name = await askText({ title: 'Name this week', value: suggested, max: 40 });
     if (!name) return;
-    const existing = state.savedWeeks.findIndex(w => w.name.toLowerCase() === name.toLowerCase());
-    if (existing >= 0 && !confirm(`Replace the saved week “${state.savedWeeks[existing].name}”?`)) return;
+    const sameName = w => w.name.toLowerCase() === name.toLowerCase();
+    if (state.savedWeeks.some(sameName) && !await askYes({ title: `Replace “${name}”?`, body: 'You already have a saved week with this name.', ok: 'Replace' })) return;
     changeWithUndo(['savedWeeks'], `Saved “${name}”`, () => {
-      if (existing >= 0) state.savedWeeks.splice(existing, 1);
+      state.savedWeeks = state.savedWeeks.filter(w => !sameName(w));
       state.savedWeeks.unshift({ name, ...week });
       state.savedWeeks = state.savedWeeks.slice(0, SAVED_WEEKS_MAX);
     });
@@ -2602,42 +2173,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const actions = document.getElementById('tonightActions');
     document.getElementById('tonightMeal').textContent = meal || 'Nothing planned yet';
     document.getElementById('tonightMeal').classList.toggle('empty', !meal);
-    document.getElementById('tonightSub').textContent = tomorrow ? `Tomorrow: ${tomorrow}` : '';
+    document.getElementById('tonightSub').textContent = tomorrow ? `Tomorrow, ${tomorrow}` : '';
     actions.innerHTML = '';
     const btn = (label, cls, fn) => {
       const b = document.createElement('button');
-      b.className = 'btn btn-sm ' + cls; b.textContent = label; b.onclick = fn;
-      b.style.flex = '0 0 auto';
+      b.className = 'btn btn-sm ' + cls; b.innerHTML = label; b.onclick = fn;
       actions.appendChild(b);
     };
-    if (meal && state.recipes[meal]) btn('📖 Recipe', 'btn-primary', () => openRecipe(meal));
-    if (meal && (state.ingredients[meal] || []).length) btn('🧺 Add ingredients', 'btn-green', () => addIngredientsFor([meal]));
-    btn(meal ? 'Week plan' : 'Plan dinners', 'btn-secondary', () => showPanel('dinner'));
+    if (meal && state.recipes[meal]) btn(ico('book') + 'Recipe', 'btn-green', () => openRecipe(meal));
+    if (meal && (state.ingredients[meal] || []).length) btn(ico('basket') + 'Add ingredients', 'btn-secondary', () => addIngredientsFor([meal]));
+    if (!meal) btn('Plan dinners', 'btn-green', () => showPanel('dinner'));
   }
+
+  // The week at a glance; tap a day to change it
+  function renderWeekCard() {
+    const el = document.getElementById('weekCardEl');
+    el.innerHTML = '';
+    WEEK_DAYS.forEach(day => {
+      const meal = state.weekPlan[day];
+      const row = document.createElement('button');
+      row.className = 'plan-row' + (day === todayName() ? ' today' : '');
+      row.innerHTML = `<span class="plan-day">${day.slice(0, 3)}</span><span class="plan-meal${meal ? '' : ' none'}">${meal ? escHtml(meal) : 'Not planned'}</span>`;
+      row.onclick = () => showPanel('dinner');
+      el.appendChild(row);
+    });
+  }
+  document.getElementById('weekCardBtn').onclick = () => showPanel('dinner');
 
   const BREAKFAST_OPTS = {
     containerId: 'breakfastChoicesEl', stripId: 'selectedBreakfastsEl',
-    fillId: 'breakfastCounterFill', labelId: 'breakfastCounterLabel',
     libraryKey: 'breakfasts', customKey: 'customBreakfasts', selectedKey: 'selectedBreakfasts',
     type: 'breakfast', inputId: 'customBreakfastInput', addBtnId: 'addBreakfastBtn', catSelectId: 'breakfastCatSelect',
-    max: 7, theme: 'orange', label: 'breakfasts',
-    emptyIcon: '🍳', emptyMsg: 'No breakfasts selected yet'
+    max: 7, label: 'breakfasts',
+    clearBtnId: 'clearBreakfastsBtn', icon: 'egg', emptyMsg: 'Nothing picked yet. Choose from the ideas below.'
   };
   const LUNCH_OPTS = {
     containerId: 'lunchChoicesEl', stripId: 'selectedLunchesEl',
-    fillId: 'lunchCounterFill', labelId: 'lunchCounterLabel',
     libraryKey: 'lunches', customKey: 'customLunches', selectedKey: 'selectedLunches',
     type: 'lunch', inputId: 'customLunchInput', addBtnId: 'addLunchBtn', catSelectId: 'lunchCatSelect',
-    max: 7, theme: 'teal', label: 'lunches',
-    emptyIcon: '🥪', emptyMsg: 'No lunches selected yet'
+    max: 7, label: 'lunches',
+    clearBtnId: 'clearLunchesBtn', icon: 'sandwich', emptyMsg: 'Nothing picked yet. Choose from the ideas below.'
   };
   const DINNER_OPTS = {
     containerId: 'dinnerChoicesEl', stripId: 'selectedDinnersEl',
-    fillId: 'dinnerCounterFill', labelId: 'dinnerCounterLabel',
     libraryKey: 'dinners', customKey: 'customDinners', selectedKey: 'selectedDinners',
     type: 'dinner', inputId: 'customDinnerInput', addBtnId: 'addDinnerBtn', catSelectId: 'dinnerCatSelect',
-    max: DINNER_MAX, theme: 'indigo', label: 'dinners', ingredients: true,
-    emptyIcon: '🍽️', emptyMsg: 'No dinners selected yet — pick up to 7 below'
+    max: DINNER_MAX, label: 'dinners', ingredients: true,
+    clearBtnId: 'clearDinnersBtn', icon: 'cutlery', emptyMsg: 'Nothing picked yet. Choose from the ideas below, or let the app pick.'
   };
 
   document.getElementById('clearBreakfastsBtn').onclick = () => {
@@ -2655,11 +2237,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     days.forEach(day => {
       const row = document.createElement('div');
       const hasMeal = !!state.weekPlan[day];
-      row.className = 'week-row' + (hasMeal ? ' has-meal' : '');
+      row.className = 'week-row' + (hasMeal ? ' has-meal' : '') + (day === todayName() ? ' today' : '');
       row.innerHTML = `<div class="week-day">${day.slice(0,3)}</div>`;
       const sel = document.createElement('select');
+      sel.setAttribute('aria-label', 'Dinner for ' + day);
       const empty = document.createElement('option');
-      empty.value = ''; empty.textContent = 'Choose a dinner…';
+      empty.value = ''; empty.textContent = 'Choose a dinner';
       sel.appendChild(empty);
       state.selectedDinners.forEach(d => {
         const opt = document.createElement('option');
@@ -2672,6 +2255,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         row.classList.toggle('has-meal', !!sel.value);
         save();
         renderTonight();
+        renderWeekCard();
       };
       row.appendChild(sel);
       el.appendChild(row);
@@ -2700,7 +2284,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.getElementById('fillWeekBtn').onclick = () => {
     const days = WEEK_DAYS;
     days.forEach((day, i) => { state.weekPlan[day] = state.selectedDinners[i] || ''; });
-    save(); renderWeekPlan(); toast('Week plan filled');
+    save(); renderAll(); toast(state.selectedDinners.length ? 'Week plan filled' : 'Pick some dinners first');
   };
 
   /* ── ADDING, RENAMING AND REMOVING MEAL IDEAS ── */
@@ -2732,11 +2316,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     option('', 'Your additions');
     Object.keys(state[opts.libraryKey]).forEach(cat => option('cat:' + cat, cat));
-    option(NEW_CATEGORY, '＋ New category…');
+    option(NEW_CATEGORY, 'New category…');
     sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
   }
 
-  function addMeal(opts) {
+  async function addMeal(opts) {
     const inp = document.getElementById(opts.inputId);
     const meal = inp.value.trim().slice(0, 80);
     if (!meal) return;
@@ -2745,10 +2329,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     const sel = document.getElementById(opts.catSelectId);
     let where = sel.value;
-    const lib = state[opts.libraryKey];
+    let lib = state[opts.libraryKey];
     if (where === NEW_CATEGORY) {
-      const typed = (prompt('Name the new category, e.g. “Weekend treats”') || '').trim().slice(0, 40);
+      const typed = await askText({ title: 'New category', placeholder: 'e.g. Weekend treats', max: 40, ok: 'Add' });
       if (!typed) return;
+      lib = state[opts.libraryKey];
       const existing = Object.keys(lib).find(c => c.toLowerCase() === typed.toLowerCase());
       const cat = existing || typed;
       if (!existing) lib[cat] = [];
@@ -2774,8 +2359,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
-  function renameMeal(opts, from) {
-    const to = (prompt('Rename this meal', from) || '').trim().slice(0, 80);
+  async function renameMeal(opts, from) {
+    const to = await askText({ title: 'Rename meal', value: from, max: 80 });
     if (!to || to === from) return;
     if (to.toLowerCase() !== from.toLowerCase() && allMealsFor(opts.type).some(x => x.toLowerCase() === to.toLowerCase())) {
       toast(`“${to}” is already in the list`); return;
@@ -2796,8 +2381,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
-  function renameCategory(opts, from) {
-    const to = (prompt('Rename this category', from) || '').trim().slice(0, 40);
+  async function renameCategory(opts, from) {
+    const to = await askText({ title: 'Rename category', value: from, max: 40 });
     if (!to || to === from) return;
     if (Object.keys(state[opts.libraryKey]).some(c => c !== from && c.toLowerCase() === to.toLowerCase())) {
       toast(`There's already a “${to}” category`); return;
@@ -2807,11 +2392,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
-  function deleteCategory(opts, cat) {
-    const meals = state[opts.libraryKey][cat] || [];
-    if (meals.length && !confirm(`Delete “${cat}” and its ${meals.length} meal${meals.length === 1 ? '' : 's'}?`)) return;
+  async function deleteCategory(opts, cat) {
+    const count = (state[opts.libraryKey][cat] || []).length;
+    if (count && !await askYes({ title: `Delete “${cat}”?`, body: `Its ${plural(count, 'meal')} will go too.`, ok: 'Delete' })) return;
     changeWithUndo(mealKeys(opts), `Deleted “${cat}”`, () => {
-      meals.forEach(m => removeMeal(opts, m));
+      (state[opts.libraryKey][cat] || []).forEach(m => removeMeal(opts, m));
       delete state[opts.libraryKey][cat];
     });
   }
@@ -2821,7 +2406,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const pill = document.createElement('span');
     pill.className = className + ' editing';
     pill.innerHTML = `<button class="pill-name" title="Rename">${escHtml(name)}</button>
-      <button class="pill-del" title="Remove" aria-label="Remove ${escHtml(name)}">×</button>`;
+      <button class="pill-del" title="Remove" aria-label="Remove ${escHtml(name)}">${ico('x')}</button>`;
     pill.querySelector('.pill-name').onclick = onRename;
     pill.querySelector('.pill-del').onclick = onRemove;
     return pill;
@@ -2835,17 +2420,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     btn.onclick = () => {
       const type = btn.dataset.editMeals;
       editingMeals[type] = !editingMeals[type];
-      btn.textContent = editingMeals[type] ? '✓ Done' : '✏️ Edit list';
+      btn.textContent = editingMeals[type] ? 'Done' : 'Edit';
       document.getElementById(type + 'EditHint').hidden = !editingMeals[type];
       renderMealChoices(MEAL_OPTS[type]);
     };
   });
 
-  document.getElementById('resetAllBtn').onclick = () => {
-    const msg = cloudUser
-      ? 'Reset everything? This wipes your customisations and the shopping list — including the shared list on everyone\'s phone.'
-      : 'Reset everything? This will wipe all your customisations and shopping list.';
-    if (!confirm(msg)) return;
+  document.getElementById('resetAllBtn').onclick = async () => {
+    const body = cloudUser
+      ? 'This wipes your lists, meals and routines, including the shared list on everyone’s phone. It can’t be undone.'
+      : 'This wipes your lists, meals and routines. It can’t be undone.';
+    if (!await askYes({ title: 'Reset everything?', body, ok: 'Reset' })) return;
     state = clone(DEFAULTS);
     openGroups = new Set([0]);
     save(); renderAll(); toast('Reset to defaults');
@@ -2885,14 +2470,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const at = it.done && it.doneAt && !editing
         ? new Date(it.doneAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
       row.innerHTML = `
-        <div class="routine-num">${idx + 1}</div>
+        ${editing ? '' : `<div class="routine-check">${ico('check')}</div>`}
         <div class="routine-main">
           <div class="routine-name">${escHtml(it.name)}</div>
           ${at ? `<div class="routine-time">Done at ${at}</div>` : ''}
         </div>
-        ${editing
-          ? '<button class="routine-del" title="Remove step">×</button>'
-          : '<div class="routine-check"><span class="routine-check-tick">✓</span></div>'}
+        ${editing ? `<button class="routine-del icon-btn" title="Remove step" aria-label="Remove ${escHtml(it.name)}">${ico('x')}</button>` : ''}
       `;
       if (editing) {
         row.querySelector('.routine-del').onclick = () => {
@@ -2906,6 +2489,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         el.appendChild(row);
         return;
       }
+      asTickbox(row, it.done, it.name);
       row.onclick = () => {
         it.done = !it.done;
         if (it.done) it.doneAt = Date.now(); else delete it.doneAt;
@@ -2925,8 +2509,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const doneCount = items.filter(x => x.done).length;
     const total = items.length || 1;
     document.getElementById(opts.fillId).style.width = (doneCount / total * 100) + '%';
-    document.getElementById(opts.labelId).textContent = `${doneCount} / ${items.length}`;
-    document.getElementById(opts.completeId).style.display = (items.length > 0 && doneCount === items.length) ? 'block' : 'none';
+    document.getElementById(opts.labelId).textContent = `${doneCount} of ${items.length}`;
+    document.getElementById(opts.completeId).hidden = !(items.length > 0 && doneCount === items.length);
   }
 
   function renderRoutines() {
@@ -2968,37 +2552,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
   });
 
-  /* ── HOME TILES ── */
-  document.querySelectorAll('.tile').forEach(tile => {
-    tile.onclick = () => showPanel(tile.dataset.jump);
-  });
-
   function updateBadges() {
     const unchecked = state.shoppingList.filter(x => !x.checked).length;
-    const total = state.shoppingList.length;
-
     document.getElementById('navShopBadge').textContent = unchecked > 0 ? unchecked : '';
-    document.getElementById('navBreakfastBadge').textContent = state.selectedBreakfasts.length > 0 ? state.selectedBreakfasts.length : '';
-    document.getElementById('navLunchBadge').textContent = state.selectedLunches.length > 0 ? state.selectedLunches.length : '';
-    document.getElementById('navDinnerBadge').textContent = state.selectedDinners.length > 0 ? state.selectedDinners.length : '';
-
-    document.getElementById('headerBadge').textContent = unchecked;
-
-    const sub = document.getElementById('headerSub');
-    if (unchecked > 0) sub.textContent = `${unchecked} item${unchecked===1?'':'s'} still to get`;
-    else if (total > 0) sub.textContent = 'All items ticked — nice one';
-    else sub.textContent = 'Ready to plan your week';
-
-    document.getElementById('statShopItems').textContent = total;
-    document.getElementById('statBreakfastSelected').textContent = state.selectedBreakfasts.length;
-    document.getElementById('statLunchSelected').textContent = state.selectedLunches.length;
-    document.getElementById('statDinnersSelected').textContent = state.selectedDinners.length;
-
-    // Home tile sub-text
-    document.getElementById('tileShopSub').textContent = unchecked > 0 ? `${unchecked} to get` : (total > 0 ? 'All ticked' : 'Empty');
-    document.getElementById('tileBreakfastSub').textContent = `${state.selectedBreakfasts.length} picked`;
-    document.getElementById('tileLunchSub').textContent = `${state.selectedLunches.length} picked`;
-    document.getElementById('tileDinnerSub').textContent = `${state.selectedDinners.length} of ${DINNER_MAX}`;
 
     // Home nav badge — show total outstanding routine items
     let routineLeft = 0;
@@ -3008,6 +2564,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     const homeBadge = document.getElementById('navHomeBadge');
     if (homeBadge) homeBadge.textContent = routineLeft > 0 ? routineLeft : '';
+    renderBand();
   }
 
   function renderHeaderDate() {
@@ -3029,6 +2586,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderSelectedMeals(DINNER_OPTS);
     renderWeekPlan();
     renderTonight();
+    renderWeekCard();
     renderSavedWeeks();
     orderHome();
     updateBadges();
@@ -3039,6 +2597,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!document.hidden) {
       renderHeaderDate();
       renderTonight();
+      renderWeekCard();
+      renderWeekPlan();
       orderHome();
       checkRoutineReset();
       renderRoutines();
@@ -3059,13 +2619,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + quiet} ${r + quiet}h1v1h-1z`;
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path fill="#14152a" d="${d}"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path fill="#26182a" d="${d}"/></svg>`;
   }
 
   function openSheet(id) { document.getElementById(id).hidden = false; }
   function closeSheet(id) {
     document.getElementById(id).hidden = true;
     if (id === 'scanSheet') stopScanner();
+    if (id === 'askSheet' && answerAsk) answerAsk(null);
   }
   document.querySelectorAll('.sheet-backdrop').forEach(bd => {
     bd.addEventListener('click', e => { if (e.target === bd) closeSheet(bd.id); });
@@ -3078,7 +2639,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); toast('Link copied'); }
-    catch(e) { window.prompt('Copy this link:', text); }
+    catch(e) { askText({ title: 'Copy this link', value: text, max: 500, ok: 'Done' }); }
   }
 
   /* ── SHARE THE APP ITSELF (Settings) ──
@@ -3243,11 +2804,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function setSyncStatus(kind, text) {
     const chip = document.getElementById('syncChip');
-    chip.hidden = !cloudUser;
+    if (chip.hidden === !!cloudUser) { chip.hidden = !cloudUser; renderBand(); }
     chip.dataset.state = kind;
     document.getElementById('syncChipText').textContent = text;
     const dot = document.getElementById('syncCardDot');
-    dot.style.background = { synced: 'var(--ok)', saving: 'var(--amber)', error: 'var(--red)' }[kind] || '';
+    dot.style.background = { synced: 'var(--ok)', saving: 'var(--peach)', error: 'var(--coral)' }[kind] || '';
     document.getElementById('syncCardStatus').textContent = text;
   }
 
@@ -3399,6 +2960,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     e.target.value = name;
     try { localStorage.setItem('shopMyName', name); } catch(err) {}
     renderShoppingList();
+    renderBand();
     toast(name ? `Items you add will show “${name}”` : 'Your name won’t be shown');
   };
 
@@ -3406,7 +2968,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function showSyncEmail(reveal) {
     const btn = document.getElementById('syncWhoBtn');
     document.getElementById('syncWho').textContent = reveal ? ((cloudUser && cloudUser.email) || 'your account') : '••••••••';
-    btn.textContent = reveal ? '🙈 Hide' : '👁 Show';
+    btn.textContent = reveal ? 'Hide' : 'Show';
     btn.setAttribute('aria-label', reveal ? 'Hide email' : 'Show email');
     btn.setAttribute('aria-pressed', String(reveal));
   }
@@ -3427,6 +2989,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.getElementById('syncSignedIn').hidden = true;
     document.getElementById('syncChip').hidden = true;
     showSyncEmail(false);
+    renderBand();
   }
 
   function authMessage(e) {
@@ -3465,7 +3028,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       await fb.a.signInWithEmailAndPassword(fb.auth, email, pw);
       form.dataset.signedIn = '1';
       if (form.requestSubmit) form.requestSubmit(); else document.getElementById('syncPassword').value = '';
-      toast('Signed in — your list is now shared');
+      toast('Signed in. Your list is now shared');
     } catch(err) {
       syncMsg('signedOut', authMessage(err), true);
     } finally {
@@ -3504,7 +3067,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   document.getElementById('syncSignOutBtn').onclick = async () => {
-    if (!confirm('Sign out? Your list stays on this phone but stops syncing.')) return;
+    if (!await askYes({ title: 'Sign out?', body: 'Your list stays on this phone but stops syncing.', ok: 'Sign out' })) return;
     const uidWas = cloudUser && cloudUser.uid;
     try { localStorage.removeItem(SYNC_FLAG); if (uidWas) localStorage.removeItem(JOINED_FLAG + uidWas); } catch(e) {}
     await fb.a.signOut(fb.auth);
